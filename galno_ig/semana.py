@@ -18,6 +18,8 @@ def posts_de_semana(cola: list[Post], lunes: date) -> list[Post]:
 
 
 def aprobar(post: Post) -> None:
+    if post.estado == "rechazado":
+        raise ValueError(f"{post.id}: publicación rechazada")
     problemas = validar(post)
     if problemas:
         raise ValueError(f"{post.id}: " + "; ".join(problemas))

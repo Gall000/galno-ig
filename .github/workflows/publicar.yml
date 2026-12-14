@@ -21,6 +21,10 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # A nivel job: el if de un paso no ve el env de ese mismo paso.
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_PUBLICACIONES_DB: ${{ secrets.NOTION_PUBLICACIONES_DB }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +35,17 @@ jobs:
         run: |
           git config user.name "galno-ig-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Traer decisiones de Notion
+        id: notion
+        continue-on-error: true
+        if: ${{ env.NOTION_TOKEN != '' && env.NOTION_PUBLICACIONES_DB != '' }}
+        run: python -m galno_ig notion traer
+      - name: Subir cambios de Notion
+        if: ${{ steps.notion.outcome != 'skipped' }}
+        run: |
+          if ! git diff --quiet -- cola; then
+            python -c 'from pathlib import Path; from galno_ig.ci import _subir_estado; _subir_estado(Path("."), "estado: decisiones de Notion")'
+          fi
       - name: Publicar lo que corresponde
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

@@ -9,7 +9,7 @@ from typing import Literal
 import yaml
 
 Tipo = Literal["imagen", "carrusel", "reel"]
-Estado = Literal["borrador", "aprobado", "publicando", "publicado", "error", "vencido"]
+Estado = Literal["borrador", "aprobado", "publicando", "publicado", "error", "vencido", "rechazado"]
 
 AVISO_EJEMPLO = "Negocio de ejemplo"
 HASHTAGS_MIN, HASHTAGS_MAX = 1, 3
@@ -20,7 +20,7 @@ MAX_VIDEO = 100 * 1024 * 1024  # límite duro de GitHub por archivo
 # Campos que se guardan en post.yaml (id y carpeta salen del lugar en disco).
 _CAMPOS = (
     "fecha_hora", "tipo", "archivos", "texto", "hashtags", "estado",
-    "ejemplo", "reserva", "necesita_audio", "media_id", "error",
+    "ejemplo", "reserva", "necesita_audio", "media_id", "error", "notion_id",
 )
 
 
@@ -40,6 +40,7 @@ class Post:
     media_id: str | None = None
     error: str | None = None
     extra: dict = field(default_factory=dict)  # campos libres (p. ej. notas)
+    notion_id: str | None = None
 
 
 def cargar_post(carpeta: Path) -> Post:
@@ -64,6 +65,7 @@ def cargar_post(carpeta: Path) -> Post:
         necesita_audio=bool(conocidos.get("necesita_audio", False)),
         media_id=conocidos.get("media_id"),
         error=conocidos.get("error"),
+        notion_id=conocidos.get("notion_id"),
         extra=datos,
     )
 

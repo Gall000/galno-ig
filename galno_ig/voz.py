@@ -1,7 +1,6 @@
 """Generación de audio para reels con ElevenLabs."""
 from __future__ import annotations
 
-import os
 import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -9,15 +8,12 @@ from urllib.parse import quote
 
 import requests
 
+from galno_ig.config import valores
+
 
 def credenciales(env: Path) -> tuple[str, str]:
-    locales = {}
-    if env.is_file():
-        for linea in env.read_text(encoding="utf-8-sig").splitlines():
-            nombre, _, valor = linea.partition("=")
-            locales[nombre.strip()] = valor.strip()
     nombres = ("ELEVENLABS_API_KEY", "ELEVENLABS_VOICE_ID")
-    api_key, voice_id = (os.environ.get(nombre, locales.get(nombre, "")).strip() for nombre in nombres)
+    api_key, voice_id = valores(env, *nombres)
     faltan = [nombre for nombre, valor in zip(nombres, (api_key, voice_id)) if not valor]
     if faltan:
         raise ValueError(f"Faltan credenciales de ElevenLabs: {', '.join(faltan)}")
