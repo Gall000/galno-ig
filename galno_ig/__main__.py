@@ -1,4 +1,4 @@
-"""Comandos: python -m galno_ig {semana|aprobar|audio|exportar} ..."""
+"""Comandos: python -m galno_ig {semana|aprobar|audio|voz|exportar} ..."""
 from __future__ import annotations
 
 import argparse
@@ -11,8 +11,9 @@ from pathlib import Path
 
 import yaml
 
-from galno_ig.cola import cargar_cola, cargar_post, guardar_post
+from galno_ig.cola import Post, cargar_cola, cargar_post, guardar_post
 from galno_ig.semana import aprobar, exportar_business_suite, posts_de_semana, vista_html
+from galno_ig.voz import credenciales, generar_voz
 
 RAIZ = Path(__file__).resolve().parent.parent
 COLA = RAIZ / "cola"
@@ -53,22 +54,47 @@ def cmd_aprobar(a):
 
 def cmd_audio(a):
     """Copia el audio a la carpeta del reel, re-renderiza con voz y lo deja listo para salir."""
-    from galno_ig.video import render_reel
-
     p = cargar_post(COLA / a.id)
     if p.tipo != "reel":
         sys.exit(f"{a.id} no es un reel")
-    spec = yaml.safe_load((p.carpeta / "reel.yaml").read_text(encoding="utf-8"))
     origen = Path(a.archivo)
     voz = p.carpeta / f"voz{origen.suffix.lower()}"
     shutil.copy2(origen, voz)
+    _aplicar_audio(p, voz)
+
+
+def _aplicar_audio(p: Post, voz: Path):
+    from galno_ig.video import render_reel
+
+    spec = yaml.safe_load((p.carpeta / "reel.yaml").read_text(encoding="utf-8"))
     duracion = max(float(spec["duracion_s"]), _duracion_audio(voz) + 2.5)  # +2,5 s de cierre
     render_reel(spec["plantilla"], spec.get("datos", {}), duracion, p.carpeta / p.archivos[0], audio=voz)
     p.necesita_audio = False
     if p.extra.pop("contenido_aprobado", False):
         p.estado = "aprobado"
     guardar_post(p)
-    print(f"{a.id}: reel con voz ({duracion:.1f} s), estado {p.estado}")
+    print(f"{p.id}: reel con voz ({duracion:.1f} s), estado {p.estado}")
+
+
+def cmd_voz(a):
+    try:
+        api_key, voice_id = credenciales(RAIZ / ".env")
+    except ValueError as e:
+        sys.exit(str(e))
+
+    fallos = False
+    for id in a.ids:
+        try:
+            p = cargar_post(COLA / id)
+            if p.tipo != "reel":
+                raise ValueError("no es un reel")
+            voz = generar_voz(p.carpeta, api_key, voice_id, igual=a.igual)
+            _aplicar_audio(p, voz)
+        except (OSError, ValueError) as e:
+            print(f"{id}: {e}", file=sys.stderr)
+            fallos = True
+    if fallos:
+        sys.exit(1)
 
 
 def cmd_exportar(a):
@@ -90,6 +116,10 @@ def main(argv=None):
     s.add_argument("id")
     s.add_argument("archivo")
     s.set_defaults(f=cmd_audio)
+    s = sub.add_parser("voz", help="genera la voz de los reels con ElevenLabs y los re-renderiza")
+    s.add_argument("ids", nargs="+")
+    s.add_argument("--igual", action="store_true", help="permite guiones con notas ANTES DE APROBAR")
+    s.set_defaults(f=cmd_voz)
     s = sub.add_parser("exportar", help="exporta lo aprobado de la semana para Business Suite")
     s.add_argument("lunes")
     s.set_defaults(f=cmd_exportar)
