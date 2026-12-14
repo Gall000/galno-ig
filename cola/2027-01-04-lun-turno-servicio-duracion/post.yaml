@@ -1,0 +1,14 @@
+fecha_hora: '2027-01-04T08:30:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: Si tenés una peluquería, anotá cuánto te lleva cada servicio con la preparación incluida. Usá ese tiempo para armar los huecos de la agenda.
+hashtags:
+- peluqueria
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

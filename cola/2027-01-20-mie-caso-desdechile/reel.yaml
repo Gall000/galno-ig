@@ -1,0 +1,31 @@
+plantilla: reel-demo
+duracion_s: 28
+datos:
+  etiqueta: Reel · Caso
+  titulo: Lo que le faltaba a mi emprendimiento
+  acento: le faltaba
+  fondo: oscuro
+  negocio: Catálogo de ejemplo
+  items:
+  - nombre: Remera lisa
+    precio: $ 20.000
+  - nombre: Buzo básico
+    precio: $ 40.000
+  - nombre: Auriculares inalámbricos
+    precio: $ 30.000
+  cierre_titulo: Un catálogo y un botón para pedir.
+  cierre_bajada: Escribime por DM o entrá a galno.com.ar
+  subtitulos:
+  - desde_ms: 0
+    hasta_ms: 5000
+    texto: 'Tuve un emprendimiento: DesdeChile.Ar'
+  - desde_ms: 5000
+    hasta_ms: 12000
+    texto: Cada venta empezaba con «¿qué hay disponible?»
+  - desde_ms: 12000
+    hasta_ms: 19000
+    texto: Le faltaba un catálogo con lo disponible
+  - desde_ms: 19000
+    hasta_ms: 25500
+    texto: Y un botón para pedir
+  ejemplo: true
