@@ -1,0 +1,23 @@
+plantilla: reel-agente
+duracion_s: 29
+datos:
+  etiqueta: Agente de WhatsApp
+  titulo: El WhatsApp del taller
+  acento: taller
+  fondo: oscuro
+  negocio: Taller La Esquina
+  mensajes:
+  - de: cliente
+    texto: ¿Cuánto sale un cambio de aceite? ¿Tenés lugar el jueves?
+    clave: cuánto sale
+  - de: agente
+    texto: ¿Qué auto tenés y qué necesitás revisar?
+    clave: qué auto
+  - de: cliente
+    texto: Un Gol 2018. Quiero hacerle el cambio de aceite.
+    clave: qué le pasa
+  - de: agente
+    texto: Hay lugar el jueves a las 10. Le paso la consulta al taller.
+    clave: qué día
+  aviso: Gol 2018 · cambio de aceite · jueves a las 10.
+  ejemplo: true

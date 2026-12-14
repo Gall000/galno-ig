@@ -1,0 +1,23 @@
+plantilla: reel-agente
+duracion_s: 33
+datos:
+  etiqueta: Agente de WhatsApp
+  titulo: DesdeChile, por encargo
+  acento: por encargo
+  fondo: oscuro
+  negocio: DesdeChile.ar
+  mensajes:
+  - de: cliente
+    texto: ¿Me podés traer esto? tienda.example/producto
+    clave: me podés traer
+  - de: agente
+    texto: 'Sí. Total con envío: $ 85.000 (precio de ejemplo). ¿Querés encargarlo?'
+    clave: precio final
+  - de: cliente
+    texto: Sí, encargame uno.
+    clave: toma el pedido
+  - de: agente
+    texto: Tomé tu pedido. Lucas te confirma por acá.
+    clave: confirmo
+  aviso: 1 unidad por encargo · $ 85.000 con envío (precio de ejemplo) · pendiente
+    de confirmación.

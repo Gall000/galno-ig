@@ -1,0 +1,14 @@
+plantilla: reel-web
+duracion_s: 28
+datos:
+  etiqueta: Web
+  titulo: ¿Tu negocio aparece en Google?
+  acento: Google
+  fondo: claro
+  negocio: Taller La Esquina
+  dominio: tallerlaesquina.example
+  actividad: Mecánica general, frenos y cambio de aceite.
+  horario: Lun a vie · 8 a 18
+  direccion: Av. del Parque 123
+  dibujo_web: llave
+  ejemplo: true

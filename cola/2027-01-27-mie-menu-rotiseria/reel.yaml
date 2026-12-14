@@ -1,0 +1,19 @@
+plantilla: reel-demo
+duracion_s: 29
+datos:
+  etiqueta: Demo
+  titulo: Mostrá el menú de hoy
+  acento: menú de hoy
+  fondo: claro
+  negocio: Rotisería del Barrio
+  enlace: Menú de hoy
+  retiro: '20:30'
+  items:
+  - nombre: Milanesa con puré
+    precio: $ 8.900
+    dibujo: servilleta
+    cantidad: 2
+  - nombre: Tarta de verdura
+    precio: $ 6.800
+    dibujo: pan
+  ejemplo: true

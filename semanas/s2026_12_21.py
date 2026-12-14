@@ -37,18 +37,6 @@ PLACAS = {
          'bajada': 'Poné la fecha límite y el horario de retiro en el mismo aviso.',
          'fondo': 'oscuro'},
     ),
-    "2026-12-23-mie-horario-google": dict(
-        fecha_hora=fh("2026-12-23", 20, 0),
-        hashtags=['perfildeempresa', 'negocioslocales'],
-        texto=('Buscá tu local en Google y fijate qué horario ve alguien que quiere pasar. Si abrís menos horas o '
-         'cerrás, revisá la fecha puntual en tu perfil.'),
-        datos={'etiqueta': 'Error común',
-         'titulo': 'Tu horario de siempre quedó en Google',
-         'acento': 'Google',
-         'dibujo': 'cartel',
-         'bajada': 'Si cambiás por las fiestas, cargá el horario especial antes de cerrar.',
-         'fondo': 'oscuro'},
-    ),
     "2026-12-26-sab-confirmacion-pedidos": dict(
         fecha_hora=fh("2026-12-26", 11, 0),
         hashtags=['whatsappbusiness', 'negocioslocales'],
@@ -64,6 +52,41 @@ PLACAS = {
 }
 
 REELS = {
+    "2026-12-23-mie-agente-de-noche": dict(
+        fecha_hora=fh("2026-12-23", 20, 0),
+        ejemplo=True,
+        hashtags=['whatsappbusiness', 'negocioslocales'],
+        ficha={'plantilla': 'reel-agente',
+         'duracion_s': 29,
+         'datos': {'etiqueta': 'Agente de WhatsApp',
+                   'titulo': '¿Quién contesta a las once?',
+                   'acento': 'a las once',
+                   'fondo': 'claro',
+                   'negocio': 'Tienda Nube de Papel',
+                   'mensajes': [{'de': 'cliente', 'texto': '¿Hacen envíos?', 'clave': 'hacen envíos'},
+                                {'de': 'agente',
+                                 'texto': 'Sí. Enviamos de lunes a viernes. ¿A qué localidad?',
+                                 'clave': 'envíos'},
+                                {'de': 'cliente',
+                                 'texto': 'A Rosario. ¿Puedo programar la entrega para un evento?',
+                                 'clave': 'consulta'},
+                                {'de': 'agente',
+                                 'texto': 'Le dejo tu consulta al equipo para que confirme la fecha.',
+                                 'clave': 'te avisa'}],
+                   'aviso': 'Envío a Rosario · confirmar fecha de entrega.',
+                   'ejemplo': True}},
+        guion=('# Agente de WhatsApp de noche\n'
+         '\n'
+         'Son las once de la noche y te escriben: «¿Hacen envíos?». Vos estás durmiendo.\n'
+         'A la mañana contestás… y ya compró en otro lado.\n'
+         'Mirá esto: un agente que contesta el WhatsApp de tu negocio.\n'
+         'Responde precios, horarios y envíos, con lo que vos le cargaste. Y si la consulta es rara, '
+         'te avisa a vos.\n'
+         'Vos dormís, y el negocio sigue atendiendo.\n'
+         'Si te pasa esto, escribime por DM o entrá a galno punto com punto ar.\n'),
+        texto=('Si te preguntan por un envío a las once de la noche, tu negocio puede responder con los '
+         'datos que ya cargaste. Mirá cómo funciona en una tienda de ejemplo.') + MAS_WEB,
+    ),
 }
 
 

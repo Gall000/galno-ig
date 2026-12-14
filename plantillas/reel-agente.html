@@ -1,0 +1,40 @@
+{% extends "_reel_base.html" %}
+{% block telefono %}
+<div class="bar"><b>{{ negocio }}</b><span>WhatsApp</span></div>
+<div class="pantalla" id="chat-agente">
+  {% for m in mensajes %}<div class="burbuja {{ 'propia' if m.de == 'cliente' else '' }}" hidden>{{ m.texto }}</div>{% endfor %}
+  <div class="burbuja" id="teclea" hidden>Escribiendo…</div>
+</div>
+<div class="notificacion" id="aviso-agente" hidden><small>Aviso al dueño</small><strong>Te dejé anotada una consulta</strong><p>{{ aviso }}</p></div>
+{% endblock %}
+{% block movimiento %}
+<script>
+const mensajes = {{ mensajes | default([], true) | tojson }};
+const burbujas = [...document.querySelectorAll('#chat-agente .burbuja:not(#teclea)')];
+const aviso = marca(['te avisa', 'deja todo anotado', 'solo confirmo'], fin * .55, fin) ?? fin * .83;
+let anterior = 0;
+const tiempos = mensajes.map((m, i) => {
+  const limite = aviso - (mensajes.length - i) * 800;
+  const fallback = aviso * (.08 + .77 * i / Math.max(mensajes.length - 1, 1));
+  anterior = Math.min(limite, Math.max(anterior + 750, (m.clave ? marca([m.clave], anterior + 750, limite) : undefined) ?? fallback));
+  return anterior;
+});
+window.__setTime = t => {
+  cuadro(t, 360, [...tiempos, aviso]);
+  const visible = tiempos.findLastIndex(ms => ms <= t);
+  const siguiente = visible + 1;
+  const teclea = mensajes[siguiente]?.de === 'agente' && t >= tiempos[siguiente] - 700;
+  const primero = Math.max(0, visible - (teclea ? 1 : 2));
+  burbujas.forEach((el, i) => {
+    el.hidden = i < primero || i > visible;
+    entrada(el, t, tiempos[i]);
+  });
+  $('#chat-agente').hidden = t >= aviso;
+  $('#teclea').hidden = !teclea;
+  $('#aviso-agente').hidden = t < aviso;
+  $('#rotulo').textContent = t >= aviso ? '3. Recibís la consulta' : tiempos.some((ms, i) => mensajes[i].de === 'agente' && t >= ms - 700) ? '2. El agente responde' : '1. El cliente pregunta';
+  tocar(t, []);
+};
+window.__setTime(0);
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "_reel_base.html" %}
+{% from "_dibujos.html" import dibujo %}
+{% block telefono %}
+<div class="consejo" id="lista-intro">{{ dibujo("reloj", 195) }}<h2>Tres cosas antes de cerrar</h2></div>
+{% for consejo in consejos %}
+<div class="consejo" hidden>
+  {{ dibujo(consejo.dibujo, 195) }}
+  <h2>{{ loop.index }}. {{ consejo.titulo }}</h2>
+  <p>{{ consejo.detalle }}</p>
+</div>
+{% endfor %}
+{% endblock %}
+{% block movimiento %}
+<script>
+const tarjetas = [...document.querySelectorAll('.consejo:not(#lista-intro)')];
+let anterior = 0;
+const tiempos = ['uno', 'dos', 'tres'].map((clave, i) => {
+  anterior = marca([clave], anterior + 450, fin) ?? Math.max(anterior + 450, fin * (.17 + i * .26));
+  return anterior;
+});
+window.__setTime = t => {
+  cuadro(t, 360, tiempos);
+  const paso = tiempos.findLastIndex(ms => ms <= t);
+  $('#lista-intro').hidden = paso >= 0;
+  tarjetas.forEach((el, i) => {
+    el.hidden = i !== paso;
+    entrada(el, t, tiempos[i]);
+  });
+  $('#rotulo').textContent = ['1. WhatsApp', '2. Instagram', '3. Google'][paso] ?? '';
+  tocar(t, []);
+};
+window.__setTime(0);
+</script>
+{% endblock %}

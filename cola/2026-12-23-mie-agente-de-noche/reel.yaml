@@ -1,0 +1,23 @@
+plantilla: reel-agente
+duracion_s: 29
+datos:
+  etiqueta: Agente de WhatsApp
+  titulo: ¿Quién contesta a las once?
+  acento: a las once
+  fondo: claro
+  negocio: Tienda Nube de Papel
+  mensajes:
+  - de: cliente
+    texto: ¿Hacen envíos?
+    clave: hacen envíos
+  - de: agente
+    texto: Sí. Enviamos de lunes a viernes. ¿A qué localidad?
+    clave: envíos
+  - de: cliente
+    texto: A Rosario. ¿Puedo programar la entrega para un evento?
+    clave: consulta
+  - de: agente
+    texto: Le dejo tu consulta al equipo para que confirme la fecha.
+    clave: te avisa
+  aviso: Envío a Rosario · confirmar fecha de entrega.
+  ejemplo: true

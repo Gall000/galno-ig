@@ -1,0 +1,16 @@
+plantilla: reel-demo
+duracion_s: 27
+datos:
+  etiqueta: Demo
+  titulo: ¿Pedir online es complicado?
+  acento: complicado
+  fondo: claro
+  negocio: Pizzería del Barrio
+  items:
+  - nombre: Muzzarella
+    precio: $ 9.500
+    dibujo: pizza
+  - nombre: Napolitana
+    precio: $ 11.000
+    dibujo: pizza
+  ejemplo: true

@@ -1,0 +1,21 @@
+plantilla: reel-demo
+duracion_s: 27
+datos:
+  etiqueta: Demo
+  titulo: ¿Te preguntan si hay stock?
+  acento: hay stock
+  fondo: claro
+  negocio: Tienda Trama
+  enlace: Ver catálogo
+  items:
+  - nombre: Remera lisa
+    precio: $ 18.000
+    dibujo: etiqueta
+    detalle: En stock · M y L · negra
+    variante: M, negra
+  - nombre: Buzo liviano
+    precio: $ 32.000
+    dibujo: etiqueta
+    detalle: En stock · L · gris
+    variante: L, gris
+  ejemplo: true

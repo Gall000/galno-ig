@@ -48,21 +48,39 @@ CARRUSELES = {
 }
 
 PLACAS = {
-    "2026-12-30-mie-aviso-cierre": dict(
-        fecha_hora=fh("2026-12-30", 20, 0),
-        hashtags=['instagramparanegocios', 'negocioslocales'],
-        texto=('Si cerrás por vacaciones, fijá el aviso en Instagram. El día que vuelvas, desanclalo y revisá que '
-         'el horario habitual vuelva a quedar a mano.'),
-        datos={'etiqueta': 'Consejo',
-         'titulo': 'Fijá el aviso de cierre',
-         'acento': 'Fijá',
-         'dibujo': 'cartel',
-         'bajada': 'Dejá la fecha de vuelta visible en tu perfil.',
-         'fondo': 'claro'},
-    ),
 }
 
 REELS = {
+    "2026-12-30-mie-checklist-vacaciones": dict(
+        fecha_hora=fh("2026-12-30", 20, 0),
+        ejemplo=False,
+        hashtags=['whatsappbusiness', 'negocioslocales'],
+        ficha={'plantilla': 'reel-lista',
+         'duracion_s': 28,
+         'datos': {'etiqueta': 'Checklist',
+                   'titulo': 'Antes de irte de vacaciones',
+                   'acento': 'vacaciones',
+                   'fondo': 'oscuro',
+                   'consejos': [{'titulo': 'Dejá un mensaje automático',
+                                 'detalle': 'Decí en WhatsApp cuándo volvés.',
+                                 'dibujo': 'servilleta'},
+                                {'titulo': 'Subí una historia destacada',
+                                 'detalle': 'Dejá visible la fecha de vuelta.',
+                                 'dibujo': 'cartel'},
+                                {'titulo': 'Actualizá tu horario',
+                                 'detalle': 'Marcá en Google los días que cerrás.',
+                                 'dibujo': 'reloj'}]}},
+        guion=('# Antes de irte de vacaciones (sale fin de diciembre)\n'
+         '\n'
+         '¿Te vas de vacaciones en enero? Antes de cerrar, hacé tres cosas.\n'
+         'Uno: dejá un mensaje automático en WhatsApp que diga cuándo volvés.\n'
+         'Dos: subí una historia destacada con la fecha de vuelta.\n'
+         'Tres: cambiá el horario en Google.\n'
+         'Diez minutos, y no perdés clientes mientras no estás.\n'
+         'Si querés una mano, escribime por DM o entrá a galno punto com punto ar.\n'),
+        texto=('Antes de cerrar por vacaciones, dejá la fecha de vuelta en WhatsApp y en una historia '
+         'destacada. Actualizá también el horario que aparece en Google.') + MAS_WEB,
+    ),
 }
 
 

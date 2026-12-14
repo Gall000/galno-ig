@@ -37,26 +37,6 @@ CARRUSELES = {
           'lockup': True,
           'remate': 'galno.com.ar →'}],
     ),
-    "2027-01-13-mie-agente-whatsapp": dict(
-        fecha_hora=fh("2027-01-13", 20, 0),
-        hashtags=['whatsappbusiness', 'negocioslocales'],
-        texto='El agente de WhatsApp de Galno responde las consultas habituales por tu negocio y te avisa cuando hace falta que intervengas. Escribime por DM para ver cómo quedaría.' + MAS_WEB,
-        slides=[{'etiqueta': 'Servicio de Galno',
-          'titulo': 'WhatsApp responde mientras atendés',
-          'acento': 'mientras atendés',
-          'dibujo': 'llave',
-          'fondo': 'oscuro'},
-         {'titulo': 'Respondé lo repetido',
-          'cuerpo': 'El agente de WhatsApp contesta por tu negocio con los horarios, servicios e '
-                    'indicaciones que le das.'},
-         {'titulo': 'Recibí un aviso',
-          'cuerpo': 'Si una consulta necesita tu intervención, el agente te avisa para que puedas '
-                    'retomarla.'},
-         {'titulo': 'Elegí qué deriva',
-          'cuerpo': 'Definí qué puede contestar y qué preferís resolver vos, como un presupuesto que '
-                    'requiere revisar el trabajo.'}],
-        ejemplo=False,
-    ),
     "2027-01-16-sab-consultas-instagram": dict(
         fecha_hora=fh("2027-01-16", 11, 0),
         hashtags=['instagramparanegocios', 'negocioslocales'],
@@ -95,6 +75,44 @@ PLACAS = {
 }
 
 REELS = {
+    "2027-01-13-mie-agente-taller": dict(
+        fecha_hora=fh("2027-01-13", 20, 0),
+        ejemplo=True,
+        hashtags=['tallermecanico', 'whatsappbusiness'],
+        ficha={'plantilla': 'reel-agente',
+         'duracion_s': 29,
+         'datos': {'etiqueta': 'Agente de WhatsApp',
+                   'titulo': 'El WhatsApp del taller',
+                   'acento': 'taller',
+                   'fondo': 'oscuro',
+                   'negocio': 'Taller La Esquina',
+                   'mensajes': [{'de': 'cliente',
+                                 'texto': '¿Cuánto sale un cambio de aceite? ¿Tenés lugar el jueves?',
+                                 'clave': 'cuánto sale'},
+                                {'de': 'agente',
+                                 'texto': '¿Qué auto tenés y qué necesitás revisar?',
+                                 'clave': 'qué auto'},
+                                {'de': 'cliente',
+                                 'texto': 'Un Gol 2018. Quiero hacerle el cambio de aceite.',
+                                 'clave': 'qué le pasa'},
+                                {'de': 'agente',
+                                 'texto': 'Hay lugar el jueves a las 10. Le paso la consulta al '
+                                          'taller.',
+                                 'clave': 'qué día'}],
+                   'aviso': 'Gol 2018 · cambio de aceite · jueves a las 10.',
+                   'ejemplo': True}},
+        guion=('# Taller mecánico\n'
+         '\n'
+         'Estás abajo de un auto y suena el celular.\n'
+         '«¿Cuánto sale un cambio de aceite?» «¿Tenés lugar el jueves?»\n'
+         'Y vos, con las manos llenas de grasa, no podés contestar.\n'
+         'Un agente de WhatsApp le pregunta qué auto tiene y qué le pasa, le dice qué día hay lugar, '
+         'y te deja todo anotado.\n'
+         'Vos seguís trabajando tranquilo.\n'
+         'Si tenés taller, escribime por DM o entrá a galno punto com punto ar.\n'),
+        texto=('Mientras estás con un auto, alguien pregunta si hay lugar el jueves. En este taller de '
+         'ejemplo, el agente pide los datos y te deja la consulta anotada.') + MAS_WEB,
+    ),
 }
 
 

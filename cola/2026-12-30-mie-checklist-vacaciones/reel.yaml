@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Checklist
+  titulo: Antes de irte de vacaciones
+  acento: vacaciones
+  fondo: oscuro
+  consejos:
+  - titulo: Dejá un mensaje automático
+    detalle: Decí en WhatsApp cuándo volvés.
+    dibujo: servilleta
+  - titulo: Subí una historia destacada
+    detalle: Dejá visible la fecha de vuelta.
+    dibujo: cartel
+  - titulo: Actualizá tu horario
+    detalle: Marcá en Google los días que cerrás.
+    dibujo: reloj

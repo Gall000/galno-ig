@@ -26,18 +26,6 @@ CARRUSELES = {
 }
 
 PLACAS = {
-    "2027-01-04-lun-turno-servicio-duracion": dict(
-        fecha_hora=fh("2027-01-04", 8, 30),
-        hashtags=['peluqueria', 'negocioslocales'],
-        texto=('Si tenés una peluquería, anotá cuánto te lleva cada servicio con la preparación incluida. Usá ese '
-         'tiempo para armar los huecos de la agenda.'),
-        datos={'etiqueta': 'Consejo',
-         'titulo': 'Anotá cuánto dura cada turno',
-         'acento': 'cuánto dura',
-         'dibujo': 'tijera',
-         'bajada': 'Dejá margen para preparar y ordenar entre clientes.',
-         'fondo': 'claro'},
-    ),
     "2027-01-09-sab-link-bio": dict(
         fecha_hora=fh("2027-01-09", 11, 0),
         hashtags=['instagramparanegocios', 'negocioslocales'],
@@ -53,6 +41,31 @@ PLACAS = {
 }
 
 REELS = {
+    "2027-01-04-lun-mito-pedidos-online": dict(
+        fecha_hora=fh("2027-01-04", 20, 0),
+        ejemplo=True,
+        hashtags=['pedidosonline', 'negocioslocales'],
+        ficha={'plantilla': 'reel-demo',
+         'duracion_s': 27,
+         'datos': {'etiqueta': 'Demo',
+                   'titulo': '¿Pedir online es complicado?',
+                   'acento': 'complicado',
+                   'fondo': 'claro',
+                   'negocio': 'Pizzería del Barrio',
+                   'items': [{'nombre': 'Muzzarella', 'precio': '$ 9.500', 'dibujo': 'pizza'},
+                             {'nombre': 'Napolitana', 'precio': '$ 11.000', 'dibujo': 'pizza'}],
+                   'ejemplo': True}},
+        guion=('# Mito: pedidos online es caro\n'
+         '\n'
+         '«Tener pedidos online es caro y complicado.» Mito.\n'
+         'No necesitás una aplicación ni aprender un sistema nuevo.\n'
+         'Con un link y tu mismo WhatsApp alcanza: el cliente elige, te manda el pedido, y vos lo '
+         'preparás.\n'
+         'Lo armamos con tu carta, tus precios y tus horarios.\n'
+         'Si querés verlo andando, escribime por DM o entrá a galno punto com punto ar.\n'),
+        texto=('Con tu carta y tu WhatsApp ya podés recibir un pedido con productos, cantidades y total. La '
+         'carta y los precios del reel son de ejemplo.') + MAS_WEB,
+    ),
     "2027-01-06-mie-antes-despues-turnos": dict(
         fecha_hora=fh("2027-01-06", 20, 0),
         ejemplo=True,

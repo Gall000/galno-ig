@@ -4,41 +4,6 @@ from .comun import MAS_WEB, fh, generar
 
 
 CARRUSELES = {
-    "2027-01-27-mie-servicio-turnos": dict(
-        fecha_hora=fh("2027-01-27", 20, 0),
-        hashtags=['turnosonline', 'barberia', 'negocioslocales'],
-        texto='Servicio de la semana: turnos online.\n\nPara barberías, peluquerías, centros de estética, talleres y consultorios: el cliente ve los horarios libres y reserva solo, sin ida y vuelta de mensajes.\n\nEscribime por DM y te muestro cómo quedaría con tus horarios.' + MAS_WEB,
-        slides=[{'etiqueta': 'Servicio de la semana',
-          'titulo': 'Turnos online. Tu agenda, sin cuaderno.',
-          'acento': 'sin cuaderno',
-          'dibujo': 'reloj',
-          'fondo': 'oscuro'},
-         {'etiqueta': 'Qué es',
-          'titulo': 'Una página con tus horarios libres',
-          'cuerpo': 'El cliente elige el servicio, el día y la hora. El turno queda anotado y a vos te llega '
-                    'el aviso.'},
-         {'etiqueta': 'Para quién',
-          'titulo': 'Si trabajás con agenda',
-          'items': ['Barberías y peluquerías',
-                    'Estética y uñas',
-                    'Talleres mecánicos',
-                    'Consultorios y clases']},
-         {'etiqueta': 'Qué cambia',
-          'titulo': 'El cliente ve los horarios libres',
-          'cuerpo': 'Puede elegir un horario mientras vos estás atendiendo.'},
-         {'etiqueta': 'Cómo se usa',
-          'titulo': 'Un link en tu bio y en WhatsApp',
-          'cuerpo': 'No hace falta que el cliente baje una app ni cree una cuenta.'},
-         {'etiqueta': 'Lo que necesito de vos',
-          'titulo': 'Tus servicios, tus horarios y cuánto dura cada uno',
-          'cuerpo': 'Con eso lo armo y te lo muestro funcionando antes de que decidas nada.'},
-         {'etiqueta': 'Para guardar',
-          'titulo': '¿Tu negocio trabaja con turnos?',
-          'cuerpo': 'Guardalo para cuando lo pienses, o mandáselo a quien le sirva.',
-          'fondo': 'oscuro',
-          'lockup': True,
-          'remate': 'galno.com.ar →'}],
-    ),
     "2027-01-29-vie-respuestas-rapidas": dict(
         fecha_hora=fh("2027-01-29", 12, 30),
         hashtags=['whatsappbusiness', 'negocioslocales'],
@@ -88,6 +53,36 @@ PLACAS = {
 }
 
 REELS = {
+    "2027-01-27-mie-menu-rotiseria": dict(
+        fecha_hora=fh("2027-01-27", 20, 0),
+        ejemplo=True,
+        hashtags=['rotiseria', 'pedidosporwhatsapp'],
+        ficha={'plantilla': 'reel-demo',
+         'duracion_s': 29,
+         'datos': {'etiqueta': 'Demo',
+                   'titulo': 'Mostrá el menú de hoy',
+                   'acento': 'menú de hoy',
+                   'fondo': 'claro',
+                   'negocio': 'Rotisería del Barrio',
+                   'enlace': 'Menú de hoy',
+                   'retiro': '20:30',
+                   'items': [{'nombre': 'Milanesa con puré',
+                              'precio': '$ 8.900',
+                              'dibujo': 'servilleta',
+                              'cantidad': 2},
+                             {'nombre': 'Tarta de verdura', 'precio': '$ 6.800', 'dibujo': 'pan'}],
+                   'ejemplo': True}},
+        guion=('# Rotisería, menú del día\n'
+         '\n'
+         '¿Tenés rotisería y todos los días te preguntan qué hay de menú? Mirá.\n'
+         'El cliente entra al link y ve el menú de hoy, con fotos y precios.\n'
+         'Elige: dos milanesas con puré y una tarta de verdura.\n'
+         'Toca «Pedir por WhatsApp», y a vos te llega el pedido escrito, con el horario de retiro.\n'
+         'Y el menú lo cambiás a la mañana, en dos minutos.\n'
+         'Si tenés rotisería, escribime por DM o entrá a galno punto com punto ar.\n'),
+        texto=('Mostrá el menú del día y recibí el pedido escrito con el horario de retiro. Las opciones y '
+         'los precios de esta rotisería son de ejemplo.') + MAS_WEB,
+    ),
 }
 
 
