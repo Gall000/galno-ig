@@ -2,6 +2,7 @@ docs/
 .superpowers/
 __pycache__/
 .venv/
+.env
 salida/
 *.pyc
 .pytest_cache/

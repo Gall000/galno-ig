@@ -20,3 +20,17 @@ Estados: `borrador` → `aprobado` → `publicando` → `publicado` (o `error` /
 Un reel sin voz nunca sale: a su hora sale una publicación de reserva (`reserva: true`).
 
 Acceso a Meta: ver `LEEME-meta.md`.
+
+## Voz con ElevenLabs
+
+Configurá `ELEVENLABS_API_KEY` y `ELEVENLABS_VOICE_ID` en el entorno o en el
+`.env` local de la raíz, con una línea `NOMBRE=valor` por variable. Mantené la
+clave fuera del repositorio.
+
+```bash
+.venv/Scripts/python -m galno_ig voz <id> [<id> ...]
+```
+
+El comando genera `voz.mp3` con la voz clonada de Lucas y vuelve a renderizar
+cada reel. Si el guion tiene una nota «ANTES DE APROBAR», usá `--igual` para
+generar la voz de todos modos.
