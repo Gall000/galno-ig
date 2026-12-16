@@ -1,0 +1,36 @@
+{% extends "_reel_base.html" %}
+{% from "_dibujos.html" import dibujo %}
+{% block telefono %}
+<div class="pantalla" id="busqueda">
+  <div class="navegador"><b id="consulta-web"></b><span id="buscar">Buscar</span></div>
+  <div class="resultado" id="resultado" hidden><small>{{ dominio }}</small><h2>{{ negocio }}</h2><p>{{ actividad }}</p></div>
+</div>
+<div class="pantalla ficha-web" id="ficha-web" hidden>
+  <div class="navegador">{{ dominio }}</div>
+  {{ dibujo(dibujo_web or "cartel", 112) }}
+  <h2>{{ negocio }}</h2><p>{{ actividad }}</p>
+  <div class="linea-resumen"><b>Horarios</b><span>{{ horario }}</span></div>
+  <div class="linea-resumen"><b>Dónde estamos</b><span>{{ direccion }}</span></div>
+  <div class="boton accion-inferior" id="contactar">Escribí por WhatsApp</div>
+</div>
+{% endblock %}
+{% block movimiento %}
+<script>
+const negocio = {{ negocio | default('', true) | tojson }};
+const buscar = marca(['buscá tu nombre'], 0, fin) ?? fin * .19;
+const abrir = marca(['una página simple', 'una pagina simple'], buscar, fin) ?? fin * .51;
+const contactar = marca(['botón de whatsapp'], abrir, fin) ?? fin * .77;
+window.__setTime = t => {
+  cuadro(t, 360, [buscar, abrir, contactar]);
+  $('#consulta-web').textContent = negocio.slice(0, Math.floor(negocio.length * clamp((t - 550) / Math.max(500, buscar - 550))));
+  $('#resultado').hidden = t < buscar + 240;
+  $('#busqueda').hidden = t >= abrir + 160;
+  $('#ficha-web').hidden = t < abrir + 160;
+  $('#contactar').textContent = t >= contactar ? 'Abriendo WhatsApp…' : 'Escribí por WhatsApp';
+  $('#rotulo').textContent = t < buscar + 240 ? '1. Buscá el nombre' : t < abrir + 160 ? '2. Abrí el resultado' : t < contactar ? '3. Mirá la información' : '4. Tocá WhatsApp';
+  tocar(t, t < abrir + 160 ? [{el: $('#buscar'), ms: buscar}, {el: $('#resultado'), ms: abrir}]
+    : [{el: $('#contactar'), ms: contactar}]);
+};
+window.__setTime(0);
+</script>
+{% endblock %}

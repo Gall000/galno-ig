@@ -1,0 +1,14 @@
+fecha_hora: '2027-01-09T11:00:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: Entrá a tu perfil, tocá el link y fijate si encontrás lo que promete. Si pide permisos o manda a una página vieja, cambialo.
+hashtags:
+- instagramparanegocios
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

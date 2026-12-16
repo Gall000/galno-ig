@@ -1,69 +1,99 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<link rel="stylesheet" href="tema.css">
-<link rel="stylesheet" href="reel.css">
-<style>
-  /* Demo: carta o catálogo → pedido por WhatsApp. Todo depende de t (ms) en window.__setTime. */
-  .item { display: flex; justify-content: space-between; align-items: center; font-size: 36px; padding: 30px 0; border-bottom: 2px solid var(--borde); opacity: 0; }
-  .item .precio { color: var(--gris); }
-  .item .mas { display: inline-block; width: 56px; height: 56px; line-height: 50px; text-align: center; border: 2px solid var(--tinta); border-radius: 12px; margin-left: 24px; font-size: 34px; font-weight: 700; color: var(--tinta); }
-  .item.en .mas { background: var(--tinta); color: var(--blanco); }
-  .tel .boton { position: absolute; left: 44px; right: 44px; bottom: 44px; opacity: 0; }
-</style>
-</head>
-<body>
-{% set modo = 'oscuro' if fondo == 'oscuro' else 'claro' %}
-<div class="reel {{ modo }}">
-  <div class="arriba">
-    <span class="etiqueta">{{ etiqueta }}</span>
-    <span id="simbolo">{{ logo("simbolo", modo, "simbolo") }}</span>
-  </div>
-  {% if ejemplo %}<div class="aviso-ejemplo">Negocio de ejemplo</div>{% endif %}
-  <div class="gancho">{{ titulo | acento(acento) }}</div>
-  <div class="tel">
-    <div class="bar"><b>{{ negocio }}</b><span id="cuenta">Carta</span></div>
-    {% for it in items %}<div class="item" data-i="{{ loop.index0 }}"><span>{{ it.nombre }}</span><span><span class="precio">{{ it.precio }}</span><span class="mas">+</span></span></div>{% endfor %}
-    <div class="boton" id="btn">Pedir por WhatsApp</div>
-  </div>
-  <div class="sub" id="sub"></div>
-  <div class="cierre" id="cierre">
-    <h2>{{ cierre_titulo or "Tu negocio, con esto andando." }}</h2>
-    <p>{{ cierre_bajada or "Escribime por DM." }}</p>
-    <span id="firma">{{ logo("assist", "oscuro", "assist") }}</span>
-  </div>
+{% extends "_reel_base.html" %}
+{% from "_dibujos.html" import dibujo %}
+{% block telefono %}
+<div class="bar"><b>{{ negocio }}</b><span id="cuenta"></span></div>
+<div class="pantalla" id="demo-link">
+  <div class="navegador"><b>{{ enlace or "Carta del negocio" }}</b><span id="abrir-carta">Abrir ↗</span></div>
 </div>
-{% include "_reel_trazo.html" %}
+<div class="pantalla" id="demo-carta" hidden>
+  {% for it in items %}
+  <div class="producto">
+    {{ dibujo(it.dibujo or "pizza", 55) }}
+    <div><strong>{{ it.nombre }}</strong><small>{{ it.detalle }}</small></div>
+    <span>{{ it.precio }}</span><b class="mas">+</b>
+  </div>
+  {% endfor %}
+  <div class="boton accion-inferior" id="ver-pedido">Tu pedido</div>
+</div>
+<div class="pantalla" id="demo-resumen" hidden>
+  <h2>Tu pedido</h2>
+  {% for it in items %}<div class="linea-resumen" data-indice="{{ loop.index0 }}"></div>{% endfor %}
+  {% if retiro %}<p>Retiro · {{ retiro }}</p>{% endif %}
+  <div class="linea-resumen"><b>Total</b><b id="total"></b></div>
+  <div class="boton accion-inferior" id="pedir">Pedir por WhatsApp</div>
+</div>
+<div class="pantalla" id="demo-chat" hidden>
+  <div class="burbuja propia" id="mensaje-pedido"></div>
+  <div class="boton accion-inferior" id="enviar">Enviar ↗</div>
+</div>
+<div class="pantalla" id="demo-aviso" hidden>
+  <div class="notificacion"><small>WhatsApp · ahora</small><strong>Nuevo pedido</strong><p id="notificacion-pedido"></p></div>
+</div>
+{% endblock %}
+{% block movimiento %}
 <script>
-  const DURACION = {{ duracion_ms | int }};
-  const SUBS = {{ subtitulos | default([]) | tojson }};  // [{desde_ms, hasta_ms, texto}]
-  const items = [...document.querySelectorAll('.item')];
-  const clamp = (x) => Math.max(0, Math.min(1, x));
-  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
-  window.__setTime = (t) => {
-    const finItems = DURACION - 2500;
-    const paso = Math.max(500, Math.min(1400, (finItems - 1800) / Math.max(1, items.length + 1)));
-    let enPedido = 0;
-    items.forEach((el, i) => {
-      const t0 = 600 + i * paso;
-      const k = ease((t - t0) / 350);
-      el.style.opacity = k;
-      el.style.transform = `translateY(${(1 - k) * 30}px)`;
-      const agregado = t >= t0 + paso * 0.6;
-      el.classList.toggle('en', agregado);
-      if (agregado) enPedido++;
-    });
-    document.getElementById('cuenta').textContent = enPedido ? `Pedido · ${enPedido}` : 'Carta';
-    const tb = 600 + items.length * paso;
-    document.getElementById('btn').style.opacity = ease((t - tb) / 350);
-    document.getElementById('cierre').style.opacity = ease((t - finItems) / 400);
-    dibujarLogo(document.querySelector('#simbolo svg'), t, 0, 900);
-    dibujarLogo(document.querySelector('#firma svg'), t, finItems + 300, 1100);
-    const s = SUBS.find((x) => t >= x.desde_ms && t < x.hasta_ms);
-    document.getElementById('sub').innerHTML = s ? `<span>${s.texto}</span>` : '';
-  };
-  window.__setTime(0);
+const productos = {{ items | default([], true) | tojson }};
+const objetivo = productos.map(p => p.cantidad ?? 1);
+const precio = productos.map(p => Number(String(p.precio).replace(/[^0-9]/g, '')));
+const pesos = n => '$ ' + n.toLocaleString('es-AR');
+const retiro = {{ retiro | default('', true) | tojson }};
+const sumar = cantidades => cantidades.reduce((total, n, i) => total + n * precio[i], 0);
+const botones = [...document.querySelectorAll('.mas')];
+const lineas = [...document.querySelectorAll('[data-indice]')];
+const link = marca(['entra al link', 'entra al catálogo', 'con un link'], 0, fin) ?? fin * .16;
+const carta = marca(['carta', 'catálogo', 'menú'], link + 350, fin * .75) ?? Math.min(fin * .42, link + 800);
+const whatsapp = marca(['whatsapp'], marca(['pedir por whatsapp'], carta + 900, fin) ?? carta + 900, fin) ?? fin * .69;
+const abrirChat = Math.max(carta + 1300, whatsapp);
+const llega = marca(['te llega', 'a vos te llega'], abrirChat, fin) ?? fin * .86;
+const enviar = Math.min(abrirChat + 1650, Math.max(abrirChat + 1250, llega - 220));
+const aviso = Math.max(enviar + 800, llega);
+const resumen = abrirChat - 820;
+const seleccion = marca(['toca más', 'elige'], carta, resumen) ?? carta + 720;
+const alias = {muzzarella: ['muzza', 'mozzarella'], napolitana: ['napo']};
+const toques = [];
+productos.forEach((p, i) => {
+  if (!objetivo[i]) return;
+  const claves = normalizar(p.nombre).split(' ').filter(x => x.length >= 5).flatMap(x => [x, ...(alias[x] ?? [])]);
+  const ultimo = toques.at(-1)?.ms ?? carta;
+  const fallback = seleccion + (resumen - seleccion - 340) * (i + .2) / productos.length;
+  const primero = Math.min(resumen - 220 - (objetivo[i] - 1) * 300,
+    Math.max(ultimo + 300, marca(claves, seleccion, resumen) ?? fallback));
+  for (let n = 0; n < objetivo[i]; n++) toques.push({el: botones[i], ms: primero + n * 300, i});
+});
+
+window.__setTime = t => {
+  cuadro(t, 360, [link, carta, ...toques.map(x => x.ms), resumen, abrirChat, enviar, aviso]);
+  const fases = ['link', 'carta', 'resumen', 'chat', 'aviso'];
+  const fase = [0, carta, resumen, abrirChat, aviso].findLastIndex(ms => ms <= t);
+  fases.forEach((id, i) => { $('#demo-' + id).hidden = i !== fase; });
+  $('#rotulo').textContent = ['1. Entrá al link', '2. Elegí con +', '3. Revisá tu pedido', '4. Pedí por WhatsApp', '5. Recibís el pedido'][fase];
+  const cantidades = productos.map((_, i) => toques.filter(x => x.i === i && x.ms <= t).length);
+  const unidades = cantidades.reduce((a, b) => a + b, 0);
+  const total = pesos(sumar(cantidades));
+  $('#cuenta').textContent = fase < 3 ? (unidades ? unidades + ' · ' + total : '') : fase === 3 ? 'WhatsApp' : 'Dueño';
+  botones.forEach((el, i) => {
+    el.classList.toggle('lleno', cantidades[i] > 0);
+    el.textContent = cantidades[i] ? cantidades[i] + ' +' : '+';
+  });
+  const detalle = productos.flatMap((p, i) => cantidades[i] ? [cantidades[i] + ' × ' + p.nombre + (p.variante ? ' · ' + p.variante : '')] : []);
+  lineas.forEach((el, i) => {
+    el.hidden = !cantidades[i];
+    el.textContent = cantidades[i] + ' × ' + productos[i].nombre + (productos[i].variante ? ' · ' + productos[i].variante : '');
+  });
+  $('#total').textContent = total;
+  $('#ver-pedido').textContent = 'Ver pedido · ' + total;
+  $('#mensaje-pedido').textContent = 'Hola, quiero pedir:\n' + detalle.join('\n') + '\nTotal: ' + total + (retiro ? '\nRetiro: ' + retiro : '') + (t >= enviar ? '\n✓✓' : '');
+  $('#enviar').textContent = t >= enviar ? 'Enviado ✓✓' : 'Enviar ↗';
+  $('#notificacion-pedido').textContent = detalle.join(', ') + ' · ' + total + (retiro ? ' · Retiro: ' + retiro : '');
+  const eventos = [
+    [{el: $('#abrir-carta'), ms: link}],
+    [...toques, {el: $('#ver-pedido'), ms: resumen - 160}],
+    [{el: $('#pedir'), ms: abrirChat - 100}],
+    [{el: $('#enviar'), ms: enviar}],
+    [],
+  ];
+  tocar(t, eventos[fase]);
+};
+window.__setTime(0);
 </script>
-</body>
-</html>
+{% endblock %}

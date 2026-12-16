@@ -1,0 +1,14 @@
+fecha_hora: '2026-12-21T08:30:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: Si hacés panes o budines para las fiestas, publicá cuándo cerrás los pedidos y cuándo se retiran. Cuando completes los cupos, actualizá el aviso.
+hashtags:
+- gastronomia
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null
