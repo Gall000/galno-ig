@@ -12,6 +12,6 @@ hashtags:
 estado: borrador
 ejemplo: true
 reserva: false
-necesita_audio: true
+necesita_audio: false
 media_id: null
 error: null
