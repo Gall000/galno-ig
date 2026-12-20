@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Cambiá el menú con la temporada
+  acento: menú
+  fondo: oscuro
+  consejos:
+  - titulo: Sumá platos de olla
+    detalle: Con el fresco se piden más platos calientes.
+    dibujo: servilleta
+  - titulo: Sacá lo que no se vende
+    detalle: Un menú corto se prepara más rápido.
+    dibujo: tijera
+  - titulo: Actualizá la carta online
+    detalle: Que coincida con lo que servís.
+    dibujo: cartel

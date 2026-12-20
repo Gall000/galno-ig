@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Llega la ropa de otoño
+  acento: otoño
+  fondo: oscuro
+  consejos:
+  - titulo: Subí lo nuevo de a poco
+    detalle: Una prenda por día mantiene el perfil activo.
+    dibujo: etiqueta
+  - titulo: Poné talles y colores
+    detalle: Así no te preguntan lo mismo.
+    dibujo: tijera
+  - titulo: Armá un catálogo ordenado
+    detalle: Un solo lugar para mirar todo.
+    dibujo: cartel

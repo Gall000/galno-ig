@@ -1,0 +1,14 @@
+fecha_hora: '2027-03-05T12:30:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: 'Dato del INDEC (Acceso y uso de TIC, EPH, cuarto trimestre de 2021, 31 aglomerados urbanos): el 87,2% de la población de 4 años y más usa internet. Más en galno.com.ar/reportes.'
+hashtags:
+- paginaweb
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

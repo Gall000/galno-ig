@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: 'Pascuas: pedidos anticipados'
+  acento: anticipados
+  fondo: oscuro
+  consejos:
+  - titulo: Definí qué ofrecés
+    detalle: Huevos, roscas o menú especial.
+    dibujo: pan
+  - titulo: Poné fecha límite
+    detalle: Decí hasta cuándo se encarga.
+    dibujo: reloj
+  - titulo: Anotá cada pedido
+    detalle: Nombre, producto y día de retiro.
+    dibujo: servilleta

@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Después de Pascuas, volvé ordenado
+  acento: ordenado
+  fondo: oscuro
+  consejos:
+  - titulo: Revisá lo que quedó
+    detalle: Pedidos pendientes y mensajes sin contestar.
+    dibujo: servilleta
+  - titulo: Actualizá el horario
+    detalle: Que Google diga lo mismo que vos.
+    dibujo: reloj
+  - titulo: Planificá abril
+    detalle: Anotá fechas y novedades.
+    dibujo: etiqueta

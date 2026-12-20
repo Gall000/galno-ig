@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Heladería en plena temporada
+  acento: temporada
+  fondo: oscuro
+  consejos:
+  - titulo: Mostrá los sabores de hoy
+    detalle: Foto del día, aunque sea desde el celular.
+    dibujo: etiqueta
+  - titulo: Dejá claro el horario
+    detalle: 'En verano cambia: poné hasta qué hora abrís.'
+    dibujo: reloj
+  - titulo: Facilitá el pedido
+    detalle: Un botón de WhatsApp para pedir el kilo o el postre.
+    dibujo: servilleta

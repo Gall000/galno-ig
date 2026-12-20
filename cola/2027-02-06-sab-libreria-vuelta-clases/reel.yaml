@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: 'Librerías: ya empiezan las listas'
+  acento: listas
+  fondo: oscuro
+  consejos:
+  - titulo: Armá un combo por grado
+    detalle: Juntá lo que más se pide en una sola lista.
+    dibujo: etiqueta
+  - titulo: Publicá qué tenés en stock
+    detalle: Evitá las consultas de «¿tenés esto?».
+    dibujo: pan
+  - titulo: Avisá el horario de marzo
+    detalle: Las familias vienen después del colegio.
+    dibujo: reloj

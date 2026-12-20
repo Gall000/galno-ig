@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: 'Librería: tu servicio de copias'
+  acento: copias
+  fondo: oscuro
+  consejos:
+  - titulo: Publicá qué ofrecés
+    detalle: Copias, impresiones, encuadernado.
+    dibujo: pan
+  - titulo: Recibí archivos por mensaje
+    detalle: Pedí formato, cantidad y hora.
+    dibujo: servilleta
+  - titulo: Avisá cuándo está listo
+    detalle: Un mensaje corto y listo.
+    dibujo: reloj

@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Finde largo de Carnaval
+  acento: Carnaval
+  fondo: oscuro
+  consejos:
+  - titulo: Confirmá el horario
+    detalle: Avisá hoy si abrís mañana, martes 9.
+    dibujo: reloj
+  - titulo: Armá un menú corto
+    detalle: Menos platos, menos demora y menos errores.
+    dibujo: servilleta
+  - titulo: Pedí reservas por mensaje
+    detalle: Anotá nombre, cantidad y hora.
+    dibujo: cartel

@@ -1,0 +1,14 @@
+fecha_hora: '2027-03-19T12:30:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: 'Datos de BrightLocal (Local Consumer Review Survey 2024, 1.141 consumidores de Estados Unidos): el 81% usa Google para leer reseñas y el 71% no consideraría un negocio con menos de 3 estrellas. Más en galno.com.ar/reportes.'
+hashtags:
+- resenas
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

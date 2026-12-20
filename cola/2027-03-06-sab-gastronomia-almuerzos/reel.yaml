@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Vuelven los almuerzos de oficina
+  acento: almuerzos
+  fondo: oscuro
+  consejos:
+  - titulo: Publicá el menú del día
+    detalle: Con horario de retiro o envío.
+    dibujo: servilleta
+  - titulo: Cortá a tu hora límite
+    detalle: Decí hasta cuándo tomás pedidos.
+    dibujo: reloj
+  - titulo: Armá combos simples
+    detalle: Plato, bebida y postre en una opción.
+    dibujo: pizza

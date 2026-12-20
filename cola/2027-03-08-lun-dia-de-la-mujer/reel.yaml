@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Día de la Mujer, más que un saludo
+  acento: más que un saludo
+  fondo: oscuro
+  consejos:
+  - titulo: Mostrá a quien trabaja con vos
+    detalle: Contá su rol, sin frases hechas.
+    dibujo: etiqueta
+  - titulo: Sumá productos de emprendedoras
+    detalle: Si trabajás con ellas, nombralas.
+    dibujo: pan
+  - titulo: Ofrecé algo útil
+    detalle: Un beneficio concreto vale más que un afiche.
+    dibujo: cartel

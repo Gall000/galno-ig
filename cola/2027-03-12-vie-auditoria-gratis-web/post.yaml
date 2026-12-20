@@ -1,0 +1,18 @@
+fecha_hora: '2027-03-12T12:30:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'Pedí la auditoría gratis de la página de tu negocio: vemos si carga bien en el celular, si tiene horarios, dirección y botón de WhatsApp. Pedila en galno.com.ar.'
+hashtags:
+- paginaweb
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

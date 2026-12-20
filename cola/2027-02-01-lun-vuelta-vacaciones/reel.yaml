@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Checklist
+  titulo: Volviste de vacaciones
+  acento: vacaciones
+  fondo: oscuro
+  consejos:
+  - titulo: Sacá el aviso de cierre
+    detalle: Borrá el mensaje de ausencia y la historia vieja.
+    dibujo: cartel
+  - titulo: Actualizá el horario
+    detalle: Revisá Google y la bio de Instagram.
+    dibujo: reloj
+  - titulo: Mostrá que ya estás
+    detalle: Subí una historia con novedades de la semana.
+    dibujo: etiqueta

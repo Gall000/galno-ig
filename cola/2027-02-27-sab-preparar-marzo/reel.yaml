@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Prepará marzo antes de que empiece
+  acento: marzo
+  fondo: oscuro
+  consejos:
+  - titulo: Anotá los feriados
+    detalle: Miércoles 24 es feriado y jueves 25 es día no laborable.
+    dibujo: reloj
+  - titulo: Definí tu horario
+    detalle: Avisalo en Google y en tu bio.
+    dibujo: cartel
+  - titulo: Planificá tus publicaciones
+    detalle: Elegí tres temas para el mes.
+    dibujo: etiqueta

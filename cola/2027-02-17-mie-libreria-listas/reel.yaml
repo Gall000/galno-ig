@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Lista de útiles sin enloquecerte
+  acento: útiles
+  fondo: oscuro
+  consejos:
+  - titulo: Recibí la lista por foto
+    detalle: Que la familia mande la foto por WhatsApp.
+    dibujo: servilleta
+  - titulo: Respondé con lo que hay
+    detalle: Decí qué tenés y qué podés pedir.
+    dibujo: etiqueta
+  - titulo: Dejá todo armado
+    detalle: Preparalo antes de que pasen a buscarlo.
+    dibujo: pan

@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: 'Semana Santa: los feriados llegan'
+  acento: feriados
+  fondo: oscuro
+  consejos:
+  - titulo: Mirá el calendario
+    detalle: Mié 24 feriado, jue 25 no laborable, vie 26 feriado.
+    dibujo: reloj
+  - titulo: Definí tus días
+    detalle: Decidí qué abrís y qué cerrás.
+    dibujo: cartel
+  - titulo: Avisá con tiempo
+    detalle: Una semana antes es lo ideal.
+    dibujo: etiqueta

@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: 'Heladería: hoy hace calor, ¿lo sabe tu gente?'
+  acento: calor
+  fondo: oscuro
+  consejos:
+  - titulo: Publicá en el día
+    detalle: Una historia con el sabor del día y la hora de cierre.
+    dibujo: taza
+  - titulo: Armá promos de fin de semana
+    detalle: Combiná potes o postres para compartir.
+    dibujo: etiqueta
+  - titulo: Anotá pedidos de delivery
+    detalle: Pedí dirección y hora en un solo mensaje.
+    dibujo: servilleta

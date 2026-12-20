@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Mañana es San Valentín
+  acento: San Valentín
+  fondo: oscuro
+  consejos:
+  - titulo: Mostrá ideas de regalo
+    detalle: Armá una selección con productos que ya tenés.
+    dibujo: etiqueta
+  - titulo: Avisá hasta cuándo recibís pedidos
+    detalle: Decí la hora límite y cómo retirar.
+    dibujo: reloj
+  - titulo: Hacé fácil el pedido
+    detalle: Una sola consulta por WhatsApp alcanza.
+    dibujo: servilleta

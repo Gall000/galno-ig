@@ -1,0 +1,14 @@
+fecha_hora: '2027-02-12T12:30:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: '¿Tenés página o perfil y no sabés si funciona? Pedí la auditoría gratis: miramos tu página o tu perfil y te decimos qué mejorar. Pedila en galno.com.ar.'
+hashtags:
+- paginaweb
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

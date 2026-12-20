@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: 'Heladería: cuidá a los clientes fieles'
+  acento: fieles
+  fondo: oscuro
+  consejos:
+  - titulo: Pedí reseñas
+    detalle: Quien ya te compró puede recomendarte.
+    dibujo: etiqueta
+  - titulo: Avisá cambios de horario
+    detalle: Cada cambio, en Google y bio.
+    dibujo: reloj
+  - titulo: Anunciá lo nuevo
+    detalle: Sabores de otoño o postres.
+    dibujo: taza

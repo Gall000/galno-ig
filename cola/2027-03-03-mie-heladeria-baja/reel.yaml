@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: 'Heladería: temporada baja'
+  acento: baja
+  fondo: oscuro
+  consejos:
+  - titulo: Sumá postres y cafetería
+    detalle: Productos que se piden con frío.
+    dibujo: taza
+  - titulo: Cuidá el horario
+    detalle: Abrí cuando hay gente, no por costumbre.
+    dibujo: reloj
+  - titulo: Armá pedidos anticipados
+    detalle: Tortas y postres por encargo.
+    dibujo: servilleta

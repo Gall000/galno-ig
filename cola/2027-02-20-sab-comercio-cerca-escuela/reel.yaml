@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Tu negocio está cerca de una escuela
+  acento: escuela
+  fondo: oscuro
+  consejos:
+  - titulo: Revisá tu horario
+    detalle: Tené abierto en entrada y salida de clases.
+    dibujo: reloj
+  - titulo: Publicá tu oferta escolar
+    detalle: Meriendas, copias, útiles o uniformes.
+    dibujo: etiqueta
+  - titulo: Poné tu dirección clara
+    detalle: Indicá la cuadra y una referencia.
+    dibujo: cartel

@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Último aviso para Pascuas
+  acento: Pascuas
+  fondo: oscuro
+  consejos:
+  - titulo: Cerrá los pedidos
+    detalle: Poné hora límite hoy.
+    dibujo: reloj
+  - titulo: Confirmá el retiro
+    detalle: Decí día y franja horaria.
+    dibujo: pan
+  - titulo: Dejá todo escrito
+    detalle: Un mensaje con los datos de cada pedido.
+    dibujo: servilleta

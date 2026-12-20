@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Esta semana tiene pocos días hábiles
+  acento: pocos días
+  fondo: oscuro
+  consejos:
+  - titulo: Mié 24 es feriado
+    detalle: Día de la Memoria, no se trabaja.
+    dibujo: cartel
+  - titulo: Jue 25 no laborable
+    detalle: Cada negocio decide si abre.
+    dibujo: reloj
+  - titulo: Vie 26 es feriado
+    detalle: Es Viernes Santo.
+    dibujo: etiqueta

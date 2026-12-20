@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Primera semana de clases
+  acento: clases
+  fondo: oscuro
+  consejos:
+  - titulo: Reforzá lo que se agota
+    detalle: Cuadernos, lápices y forros.
+    dibujo: pan
+  - titulo: Avisá si tenés envíos
+    detalle: Decí zonas y horarios.
+    dibujo: cartel
+  - titulo: Atendé rápido
+    detalle: Pedí la lista y respondé con el total.
+    dibujo: reloj

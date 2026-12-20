@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Se acaba el verano en tu local
+  acento: verano
+  fondo: oscuro
+  consejos:
+  - titulo: Contá qué te queda
+    detalle: Mostrá los talles y colores que siguen en stock.
+    dibujo: etiqueta
+  - titulo: Separá lo que sale
+    detalle: Poné primero lo de verano que querés liquidar.
+    dibujo: tijera
+  - titulo: Anticipá el otoño
+    detalle: Avisá que ya viene la ropa de entretiempo.
+    dibujo: cartel

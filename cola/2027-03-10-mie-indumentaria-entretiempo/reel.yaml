@@ -1,0 +1,17 @@
+plantilla: reel-lista
+duracion_s: 28
+datos:
+  etiqueta: Temporada
+  titulo: Entretiempo en tu tienda
+  acento: entretiempo
+  fondo: oscuro
+  consejos:
+  - titulo: Mostrá combinaciones
+    detalle: Un look armado vende más que una prenda sola.
+    dibujo: etiqueta
+  - titulo: Poné el stock por talle
+    detalle: Que se vea qué queda.
+    dibujo: tijera
+  - titulo: Organizá los cambios
+    detalle: Decí hasta cuándo y cómo.
+    dibujo: reloj
