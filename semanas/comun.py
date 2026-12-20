@@ -18,7 +18,7 @@ def fh(fecha: str, hora: int, minuto: int = 0) -> datetime:
     return datetime.fromisoformat(fecha).replace(hour=hora, minute=minuto, tzinfo=AR)
 
 
-def generar(carruseles: dict, placas: dict, reels: dict) -> None:
+def generar(carruseles: dict, placas: dict, reels: dict, video: bool = True) -> None:
     for tipo, piezas in (("carrusel", carruseles), ("imagen", placas), ("reel", reels)):
         for id, spec in piezas.items():
             carpeta = COLA / id
@@ -45,12 +45,13 @@ def generar(carruseles: dict, placas: dict, reels: dict) -> None:
                 id=id, carpeta=carpeta, fecha_hora=spec["fecha_hora"], tipo=tipo,
                 archivos=archivos, texto=spec["texto"], hashtags=spec["hashtags"],
                 estado="borrador", ejemplo=ejemplo, necesita_audio=tipo == "reel",
+                extra={"tiktok_texto": spec["tiktok_texto"]} if spec.get("tiktok_texto") else {},
             )
             guardar_post(post)
             if tipo == "carrusel":
                 render_carrusel(slides, carpeta)
             elif tipo == "imagen":
                 render_imagen("placa", {**spec["datos"], "ejemplo": ejemplo}, carpeta / archivos[0])
-            else:
+            elif video:  # video=False: el reel se renderiza después con la estética nueva
                 render_reel(ficha["plantilla"], ficha["datos"], ficha["duracion_s"], carpeta / archivos[0])
             print(f"{id}: {tipo}")
