@@ -7,11 +7,12 @@
 <style>
   /* Antes / después. Datos: titulo, acento, negocio, antes [{texto, yo}], despues_titulo,
      turnos [{hora, estado: libre|tomado}], elegido, confirmacion, subtitulos, ejemplo, fondo, cierre_titulo, cierre_bajada. */
-  .rotulo { position: absolute; left: 170px; top: 540px; font-size: 28px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
-  .oscuro .rotulo { color: rgba(255,255,255,.7); }
   .fase { position: absolute; left: 44px; right: 44px; top: 120px; bottom: 44px; }
   .msg { max-width: 80%; font-size: 32px; line-height: 1.3; padding: 18px 24px; margin: 18px 0; border: 2px solid var(--borde); border-radius: 12px; opacity: 0; }
   .msg.yo { margin-left: auto; background: var(--niebla); border-color: var(--niebla); }
+  .escribiendo { display: inline-flex; gap: 10px; align-items: center; margin-top: 18px; padding: 24px; background: var(--niebla); border-radius: 12px; }
+  .escribiendo[hidden] { display: none; }
+  .escribiendo span { width: 10px; height: 10px; border-radius: 50%; background: var(--gris); }
   .despues-tit { font-size: 30px; font-weight: 500; color: var(--gris); margin-bottom: 10px; }
   .turno { display: flex; justify-content: space-between; font-size: 36px; padding: 26px 0; border-bottom: 2px solid var(--borde); opacity: 0; }
   .turno .est { font-size: 28px; color: var(--gris); }
@@ -24,17 +25,23 @@
 <body>
 {% set modo = 'oscuro' if fondo == 'oscuro' else 'claro' %}
 <div class="reel {{ modo }}">
+  <div class="progreso" id="progreso"></div>
+  <div class="flash" id="flash"></div>
+  <div class="toque" id="toque" hidden></div>
   <div class="arriba">
     <span class="etiqueta">{{ etiqueta }}</span>
     <span id="simbolo">{{ logo("simbolo", modo, "simbolo") }}</span>
   </div>
-  {% if ejemplo %}<div class="aviso-ejemplo">Negocio de ejemplo</div>{% endif %}
-  <div class="gancho">{{ titulo | acento(acento) }}</div>
+  <div class="gancho" id="gancho">{{ titulo | acento(acento) }}</div>
   <div class="rotulo" id="rotulo">Antes</div>
   <div class="tel">
     <div class="bar"><b>{{ negocio }}</b><span id="barra">WhatsApp</span></div>
     <div class="fase" id="antes">
       {% for m in antes %}<div class="msg {{ 'yo' if m.yo else '' }}">{{ m.texto }}</div>{% endfor %}
+      <div class="escribiendo" id="escribiendo" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <div class="fase" id="enlace-turnos" hidden>
+      <div class="navegador"><b>Turnos online</b><span id="abrir-turnos">Abrir ↗</span></div>
     </div>
     <div class="fase" id="despues" style="opacity:0">
       <div class="despues-tit">{{ despues_titulo }}</div>
@@ -42,6 +49,7 @@
       <div class="boton" id="ok">{{ confirmacion or "Turno confirmado" }}</div>
     </div>
   </div>
+  {% include "_reel_web_final.html" %}
   <div class="sub" id="sub"></div>
   <div class="cierre" id="cierre">
     <h2>{{ cierre_titulo or "Tu negocio, con esto andando." }}</h2>
@@ -50,34 +58,67 @@
   </div>
 </div>
 {% include "_reel_trazo.html" %}
+{% include "_reel_movimiento.html" %}
 <script>
-  const D = {{ duracion_ms | int }};
-  const SUBS = {{ subtitulos | default([]) | tojson }};
-  const ELEGIDO = {{ elegido | default(0) | int }};
+  const elegido = {{ elegido | default(0) | int }};
   const msgs = [...document.querySelectorAll('.msg')];
+  const escribiendo = $('#escribiendo');
+  const puntos = [...escribiendo.children];
   const turnos = [...document.querySelectorAll('.turno')];
-  const clamp = (x) => Math.max(0, Math.min(1, x));
-  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const estados = turnos.map((el) => el.querySelector('.est'));
+  const estadoInicial = estados.map((el) => el.textContent);
+  const corte = marca(['ahora', 'turnos online', 'agenda online', 'abre el link'], 1400, fin)
+    ?? 600 + (fin - 600) * .45;
+  const enlace = marca(['abre el link'], corte, fin) ?? corte + 850;
+  const horarios = marca(['horarios', 'disponibles', 'libres'], enlace, fin) ?? enlace + 430;
+  const seleccion = marca(['toca', 'elige', 'selecciona', 'reserva'], horarios, fin)
+    ?? Math.min(fin - 480, horarios + 250 * turnos.length + 850);
+  const confirmacion = marca(['confirmado', 'confirmada', 'confirmación'], seleccion, fin)
+    ?? Math.min(fin - 220, seleccion + 600);
+  const aviso = marca(['aviso', 'notificación'], confirmacion + 1, fin);
+  const clavesChat = ['tenés lugar', 'a qué hora', 'tipo cuatro', 'tengo', 'a la mañana'];
+  let ultima = 550;
+  const chat = msgs.map((el, i) => {
+    const ms = marca(clavesChat[i] ? [clavesChat[i]] : [], ultima + 1, corte)
+      ?? Math.max(ultima + 250, 600 + i * (corte - 900) / Math.max(1, msgs.length));
+    ultima = Math.min(ms, corte - 220);
+    return ultima;
+  });
+  const horas = turnos.map((el, i) => horarios + i * Math.min(245, (seleccion - horarios) / Math.max(1, turnos.length)));
+  const golpes = [...chat, corte, ...horas, seleccion, confirmacion, ...(aviso === undefined ? [] : [aviso])];
+
   window.__setTime = (t) => {
-    const fin = D - 2500;                 // cierre
-    const corte = 600 + (fin - 600) * 0.45; // pasa de «antes» a «después»
-    const pasoA = (corte - 900) / Math.max(1, msgs.length);
-    msgs.forEach((m, i) => { const k = ease((t - 600 - i * pasoA) / 300); m.style.opacity = k; m.style.transform = `translateY(${(1 - k) * 20}px)`; });
-    const kd = ease((t - corte) / 400);
-    document.getElementById('antes').style.opacity = 1 - kd;
-    document.getElementById('despues').style.opacity = kd;
-    document.getElementById('rotulo').textContent = t < corte ? 'Antes' : 'Después';
-    document.getElementById('barra').textContent = t < corte ? 'WhatsApp' : 'Turnos';
-    const pasoT = 250;
-    turnos.forEach((el, i) => { el.style.opacity = ease((t - corte - 300 - i * pasoT) / 250); });
-    const tElige = corte + 300 + turnos.length * pasoT + 1200;
-    turnos.forEach((el, i) => el.classList.toggle('yo', i === ELEGIDO && t >= tElige));
-    document.getElementById('ok').style.opacity = ease((t - tElige - 700) / 300);
-    document.getElementById('cierre').style.opacity = ease((t - fin) / 400);
-    dibujarLogo(document.querySelector('#simbolo svg'), t, 0, 900);
-    dibujarLogo(document.querySelector('#firma svg'), t, fin + 300, 1100);
-    const s = SUBS.find((x) => t >= x.desde_ms && t < x.hasta_ms);
-    document.getElementById('sub').innerHTML = s ? `<span>${s.texto}</span>` : '';
+    cuadro(t, 360, golpes);
+    const siguiente = chat.findIndex((ms) => ms > t);
+    msgs.forEach((el, i) => {
+      el.hidden = t < chat[i];
+      entrada(el, t, chat[i]);
+    });
+    escribiendo.hidden = siguiente < 0 || t < 600 || t >= corte;
+    puntos.forEach((el, i) => {
+      el.style.transform = `translateY(${-8 * Math.max(0, Math.sin(t / 120 - i * .9))}px)`;
+    });
+    const slide = ease((t - corte) / 230);
+    const grilla = ease((t - enlace - 110) / 230);
+    const link = $('#enlace-turnos');
+    link.hidden = t < corte || t >= enlace + 180;
+    link.style.opacity = slide;
+    $('#antes').style.opacity = 1 - slide;
+    $('#antes').style.transform = `translateX(${-slide * 720}px)`;
+    $('#despues').style.clipPath = `inset(0 0 0 ${(1 - grilla) * 100}%)`;
+    $('#despues').style.transform = `translateX(${(1 - grilla) * 65}px)`;
+    $('#despues').style.opacity = grilla;
+    $('#rotulo').textContent = t < corte ? 'Antes · Pedí por chat' : t < enlace + 180 ? '1. Abrí el link' : t < confirmacion ? '2. Elegí un horario' : '3. Turno confirmado';
+    $('#barra').textContent = aviso !== undefined && t >= aviso ? 'Aviso enviado' : t < corte ? 'WhatsApp' : 'Turnos';
+    turnos.forEach((el, i) => {
+      entrada(el, t, horas[i], 20);
+      const seleccionado = i === elegido && t >= seleccion;
+      el.classList.toggle('yo', seleccionado);
+      el.style.scale = seleccionado ? 1 + .035 * pulso(t, seleccion) : 1;
+      estados[i].textContent = seleccionado ? (t >= confirmacion ? 'Reservado' : 'Elegido') : estadoInicial[i];
+    });
+    entrada($('#ok'), t, confirmacion);
+    tocar(t, t < enlace + 180 ? [{el: $('#abrir-turnos'), ms: enlace}] : turnos[elegido] ? [{el: turnos[elegido], ms: seleccion}] : []);
   };
   window.__setTime(0);
 </script>

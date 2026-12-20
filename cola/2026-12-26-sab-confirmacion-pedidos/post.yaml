@@ -1,0 +1,14 @@
+fecha_hora: '2026-12-26T11:00:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: El visto solo te dice que se abrió el chat. Si el pedido sigue en pie, respondé con el resumen y el horario acordado.
+hashtags:
+- whatsappbusiness
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

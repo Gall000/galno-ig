@@ -1,0 +1,113 @@
+<script>
+const duracion = {{ duracion_ms | int }};
+const palabras = {{ palabras | default([], true) | tojson }};
+const subtitulos = {{ subtitulos | default([], true) | tojson }};
+const $ = (selector) => document.querySelector(selector);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - (1 - clamp(x)) ** 3;
+const back = (x) => {
+  const k = clamp(x) - 1;
+  return 1 + 2.70158 * k ** 3 + 1.70158 * k ** 2;
+};
+const pulso = (t, inicio, dur = 250) => 1 - ease((t - inicio) / dur);
+const normalizar = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+const voz = palabras.map((p) => normalizar(p.texto));
+
+function marca(claves, desde = 0, hasta = duracion) {
+  const frases = claves.map((clave) => normalizar(clave).split(' '));
+  return palabras.find((p, i) => p.desde_ms >= desde && p.desde_ms < hasta &&
+    frases.some((frase) => frase.every((token, j) => token === voz[i + j])))?.desde_ms;
+}
+
+const cierre = Math.max(0, duracion - 1750);
+const fin = palabras.find((p, i) => voz[i].includes('galno'))?.desde_ms
+  ?? Math.max(0, cierre - 3000);
+
+
+const grupos = [];
+let tramo = [];
+palabras.forEach((p, i) => {
+  tramo.push(p);
+  const siguiente = palabras[i + 1];
+  if (siguiente && siguiente.desde_ms - p.hasta_ms < 450 && !/[,;:.!?…][»”")]*$/.test(p.texto.trim())) return;
+  // Repartir el tramo sin dejar una palabra sola, salvo frases de una palabra.
+  for (let j = 0; j < tramo.length;) {
+    const restantes = tramo.length - j;
+    const grupo = tramo.slice(j, j + (restantes === 5 ? 3 : 4));
+    grupos.push({desde_ms: grupo[0].desde_ms, hasta_ms: grupo.at(-1).hasta_ms, palabras: grupo});
+    j += grupo.length;
+  }
+  tramo = [];
+});
+
+const captions = (palabras.length ? grupos : subtitulos).map((grupo) => {
+  const caja = document.createElement('span');
+  caja.className = 'caption';
+  caja.hidden = true;
+  const tokens = (grupo.palabras ?? [grupo]).map((p) => {
+    const el = document.createElement('span');
+    el.textContent = p.texto;
+    caja.append(el);
+    return {p, el};
+  });
+  $('#sub').append(caja);
+  return {grupo, caja, tokens};
+});
+
+function entrada(el, t, inicio, distancia = 36) {
+  const k = (t - inicio) / 220;
+  el.style.opacity = clamp(k * 4);
+  el.style.transform = `translateY(${(1 - back(k)) * distancia}px)`;
+}
+
+function tocar(t, eventos) {
+  if (t >= fin) eventos = t < cierre ? [{el: $('#ir-final'), ms: fin + 720}] : [];
+  const toque = $('#toque');
+  const evento = eventos.findLast(({ms}) => t >= ms - 180 && t < ms + 240);
+  toque.hidden = !evento;
+  if (!evento) return;
+  const {el, ms} = evento;
+  const rect = el.getBoundingClientRect();
+  const llegada = ease((t - ms + 180) / 180);
+  const salida = clamp((t - ms) / 240);
+  toque.style.left = `${rect.x + rect.width / 2}px`;
+  toque.style.top = `${rect.y + rect.height / 2}px`;
+  toque.style.opacity = llegada * (1 - salida);
+  toque.style.transform = `translate(-50%, -50%) translate(${(1 - llegada) * 62}px, ${(1 - llegada) * 78}px) scale(${1.3 - llegada * .55 + salida * .7})`;
+}
+
+function cuadro(t, desde, golpes = []) {
+  const gancho = $('#gancho');
+  const impacto = pulso(t, 0, 240);
+  gancho.style.transform = `translateX(${Math.sin(t / 14) * impacto * 9}px) scale(${1 + impacto * .045})`;
+  $('#flash').style.opacity = impacto * .16;
+  $('#progreso').style.transform = `scaleX(${clamp(t / duracion)})`;
+  const golpe = golpes.findLast((ms) => ms <= t);
+  const zoom = 1 + .06 * ease(t / Math.max(fin, 1));
+  const acento = golpe === undefined ? 0 : .012 * pulso(t, golpe);
+  $('.tel').style.transform = `translateY(${(1 - back((t - desde) / 230)) * 52}px) scale(${zoom + acento})`;
+  $('.tel').style.opacity = clamp((t - desde) / 70);
+  const web = t >= fin;
+  const transcurrido = t - fin;
+  $('#web-final').hidden = !web;
+  $('#url-final').textContent = 'galno.com.ar'.slice(0, Math.floor(clamp(transcurrido / 630) * 12));
+  const home = $('#home-final');
+  home.hidden = transcurrido < 870;
+  home.style.transform = `translateY(${-178 * ease((transcurrido - 1200) / 660)}px)`;
+  const barrido = ease((t - cierre) / 220);
+  $('#cierre').style.clipPath = `inset(0 ${(1 - barrido) * 100}% 0 0)`;
+  dibujarLogo($('#simbolo svg'), t, 0, 740);
+  dibujarLogo($('#firma svg'), t, cierre + 100, 800);
+
+  captions.forEach(({grupo, caja, tokens}) => {
+    caja.hidden = t < grupo.desde_ms || t >= grupo.hasta_ms;
+    if (caja.hidden || !grupo.palabras) return;
+    tokens.forEach(({p, el}) => {
+      const activa = t >= p.desde_ms && t < p.hasta_ms;
+      el.classList.toggle('activa', activa);
+      el.style.transform = activa ? `scale(${1 + .13 * pulso(t, p.desde_ms, 170)})` : '';
+    });
+  });
+}
+</script>

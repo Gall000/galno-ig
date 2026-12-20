@@ -1,0 +1,24 @@
+fecha_hora: '2027-01-06T20:00:00-03:00'
+tipo: reel
+archivos:
+- reel.mp4
+texto: 'Una barbería antes y después de tener turnos online.
+
+
+  Antes: diez mensajes para encontrar un horario, mientras estás cortando. Después: el cliente ve lo libre y reserva solo.
+
+
+  Escribime por DM si querés verlo con tus horarios.
+
+
+  Más ejemplos en galno.com.ar (link en la bio).'
+hashtags:
+- barberia
+- turnosonline
+- emprendedores
+estado: borrador
+ejemplo: true
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

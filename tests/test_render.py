@@ -23,8 +23,8 @@ def test_render_carrusel_numera(tmp_path):
         assert img.size == (1080, 1350)
 
 
-def test_ejemplo_visible():
-    assert "Negocio de ejemplo" in html_de("placa", {"titulo": "x", "ejemplo": True})
+def test_ejemplo_sin_leyenda():
+    assert "Negocio de ejemplo" not in html_de("placa", {"titulo": "x", "ejemplo": True})
     assert "Negocio de ejemplo" not in html_de("placa", {"titulo": "x"})
 
 

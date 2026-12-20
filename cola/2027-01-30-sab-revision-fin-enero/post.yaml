@@ -1,0 +1,14 @@
+fecha_hora: '2027-01-30T11:00:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: Si en febrero volvés a tu horario habitual, actualizá los tres lugares. Abrilos desde el celular y comprobá que digan lo mismo.
+hashtags:
+- horarios
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

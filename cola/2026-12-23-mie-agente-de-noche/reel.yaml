@@ -1,0 +1,246 @@
+plantilla: reel-agente
+duracion_s: 1
+datos:
+  etiqueta: Agente de WhatsApp
+  titulo: ¿Quién contesta a las once?
+  acento: a las once
+  fondo: claro
+  negocio: Tienda Nube de Papel
+  mensajes:
+  - de: cliente
+    texto: ¿Hacen envíos?
+    clave: hacen envíos
+  - de: agente
+    texto: Sí. Enviamos de lunes a viernes. ¿A qué localidad?
+    clave: envíos
+  - de: cliente
+    texto: A Rosario. ¿Puedo programar la entrega para un evento?
+    clave: consulta
+  - de: agente
+    texto: Le dejo tu consulta al equipo para que confirme la fecha.
+    clave: te avisa
+  aviso: Envío a Rosario · confirmar fecha de entrega.
+  ejemplo: true
+  palabras:
+  - desde_ms: 0
+    hasta_ms: 220
+    texto: Son
+  - desde_ms: 220
+    hasta_ms: 380
+    texto: las
+  - desde_ms: 380
+    hasta_ms: 560
+    texto: once
+  - desde_ms: 560
+    hasta_ms: 660
+    texto: de
+  - desde_ms: 660
+    hasta_ms: 760
+    texto: la
+  - desde_ms: 760
+    hasta_ms: 920
+    texto: noche
+  - desde_ms: 920
+    hasta_ms: 1040
+    texto: y
+  - desde_ms: 1040
+    hasta_ms: 1280
+    texto: te
+  - desde_ms: 1280
+    hasta_ms: 1740
+    texto: escriben
+  - desde_ms: 1740
+    hasta_ms: 2280
+    texto: ¿Hacen
+  - desde_ms: 2280
+    hasta_ms: 2720
+    texto: envíos?
+  - desde_ms: 2940
+    hasta_ms: 3160
+    texto: Vos
+  - desde_ms: 3160
+    hasta_ms: 3360
+    texto: estás
+  - desde_ms: 3360
+    hasta_ms: 4080
+    texto: durmiendo
+  - desde_ms: 4080
+    hasta_ms: 4320
+    texto: A
+  - desde_ms: 4320
+    hasta_ms: 4480
+    texto: la
+  - desde_ms: 4480
+    hasta_ms: 4680
+    texto: mañana
+  - desde_ms: 4680
+    hasta_ms: 5340
+    texto: contestás
+  - desde_ms: 5340
+    hasta_ms: 5760
+    texto: Y
+  - desde_ms: 5760
+    hasta_ms: 5980
+    texto: ya
+  - desde_ms: 5980
+    hasta_ms: 6340
+    texto: compró
+  - desde_ms: 6340
+    hasta_ms: 6460
+    texto: en
+  - desde_ms: 6460
+    hasta_ms: 6640
+    texto: otro
+  - desde_ms: 6640
+    hasta_ms: 7260
+    texto: lado
+  - desde_ms: 7260
+    hasta_ms: 7640
+    texto: Mirá
+  - desde_ms: 7640
+    hasta_ms: 8260
+    texto: esto
+  - desde_ms: 8260
+    hasta_ms: 8640
+    texto: Un
+  - desde_ms: 8640
+    hasta_ms: 8840
+    texto: agente
+  - desde_ms: 8840
+    hasta_ms: 9120
+    texto: que
+  - desde_ms: 9120
+    hasta_ms: 9340
+    texto: contesta
+  - desde_ms: 9340
+    hasta_ms: 9420
+    texto: a
+  - desde_ms: 9420
+    hasta_ms: 9680
+    texto: WhatsApp
+  - desde_ms: 9680
+    hasta_ms: 9800
+    texto: de
+  - desde_ms: 9800
+    hasta_ms: 9920
+    texto: tu
+  - desde_ms: 9920
+    hasta_ms: 10460
+    texto: negocio
+  - desde_ms: 10460
+    hasta_ms: 10980
+    texto: Responde
+  - desde_ms: 10980
+    hasta_ms: 11400
+    texto: precios,
+  - desde_ms: 11500
+    hasta_ms: 11780
+    texto: horarios
+  - desde_ms: 11780
+    hasta_ms: 11920
+    texto: y
+  - desde_ms: 11920
+    hasta_ms: 12460
+    texto: envíos
+  - desde_ms: 12460
+    hasta_ms: 12620
+    texto: Con
+  - desde_ms: 12620
+    hasta_ms: 12700
+    texto: los
+  - desde_ms: 12700
+    hasta_ms: 12780
+    texto: que
+  - desde_ms: 12780
+    hasta_ms: 12860
+    texto: vos
+  - desde_ms: 12860
+    hasta_ms: 13040
+    texto: le
+  - desde_ms: 13040
+    hasta_ms: 13500
+    texto: cargaste
+  - desde_ms: 13500
+    hasta_ms: 13860
+    texto: Y
+  - desde_ms: 13860
+    hasta_ms: 13920
+    texto: si
+  - desde_ms: 13920
+    hasta_ms: 14140
+    texto: la
+  - desde_ms: 14140
+    hasta_ms: 14460
+    texto: consulta
+  - desde_ms: 14460
+    hasta_ms: 14600
+    texto: es
+  - desde_ms: 14600
+    hasta_ms: 14960
+    texto: rara
+  - desde_ms: 14960
+    hasta_ms: 15200
+    texto: Te
+  - desde_ms: 15200
+    hasta_ms: 15420
+    texto: avisa
+  - desde_ms: 15420
+    hasta_ms: 15560
+    texto: a
+  - desde_ms: 15560
+    hasta_ms: 15840
+    texto: vos
+  - desde_ms: 15840
+    hasta_ms: 16239
+    texto: Vos
+  - desde_ms: 16239
+    hasta_ms: 16700
+    texto: dormís
+  - desde_ms: 16700
+    hasta_ms: 16920
+    texto: y
+  - desde_ms: 16920
+    hasta_ms: 17060
+    texto: el
+  - desde_ms: 17060
+    hasta_ms: 17420
+    texto: negocio
+  - desde_ms: 17420
+    hasta_ms: 17640
+    texto: sigue
+  - desde_ms: 17640
+    hasta_ms: 18280
+    texto: atendiendo
+  - desde_ms: 18280
+    hasta_ms: 18580
+    texto: Si
+  - desde_ms: 18580
+    hasta_ms: 18720
+    texto: te
+  - desde_ms: 18720
+    hasta_ms: 18940
+    texto: pasa
+  - desde_ms: 18940
+    hasta_ms: 19220
+    texto: esto
+  - desde_ms: 19220
+    hasta_ms: 19720
+    texto: Escribime
+  - desde_ms: 19720
+    hasta_ms: 19940
+    texto: por
+  - desde_ms: 19940
+    hasta_ms: 20260
+    texto: DM
+  - desde_ms: 20260
+    hasta_ms: 20700
+    texto: O
+  - desde_ms: 20700
+    hasta_ms: 20940
+    texto: entrá
+  - desde_ms: 20940
+    hasta_ms: 21080
+    texto: a
+  - desde_ms: 21080
+    hasta_ms: 22340
+    texto: galno.com.ar.

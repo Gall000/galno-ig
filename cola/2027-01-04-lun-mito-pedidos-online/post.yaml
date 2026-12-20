@@ -1,0 +1,17 @@
+fecha_hora: '2027-01-04T20:00:00-03:00'
+tipo: reel
+archivos:
+- reel.mp4
+texto: 'Con tu carta y tu WhatsApp ya podés recibir un pedido con productos, cantidades y total. La carta y los precios del reel son de ejemplo.
+
+
+  Más ejemplos en galno.com.ar (link en la bio).'
+hashtags:
+- pedidosonline
+- negocioslocales
+estado: borrador
+ejemplo: true
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

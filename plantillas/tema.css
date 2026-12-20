@@ -28,8 +28,6 @@ body { font-family: var(--fuente); background: var(--blanco); color: var(--tinta
 .etiqueta { font-size: 24px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
 .oscuro .etiqueta { color: rgba(255, 255, 255, .7); }
 .logo.simbolo { width: 64px; height: 64px; }
-.aviso-ejemplo { align-self: flex-start; margin-top: 28px; font-size: 22px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
-  border: 2px solid currentColor; border-radius: 999px; padding: 8px 20px; }
 
 .titulo { font-weight: 800; letter-spacing: -.03em; line-height: 1.02; font-size: 100px; }
 .titulo.chico { font-size: 72px; letter-spacing: -.02em; line-height: 1.05; }

@@ -1,0 +1,17 @@
+fecha_hora: '2026-12-28T08:30:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+texto: Mensaje de ausencia para cuando tu negocio cierra por vacaciones. Adaptá la fecha, programá cuándo se activa y probalo desde otro chat.
+hashtags:
+- whatsappbusiness
+- negocioslocales
+estado: borrador
+ejemplo: true
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

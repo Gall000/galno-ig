@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><link rel="stylesheet" href="tema.css"><link rel="stylesheet" href="reel.css"></head>
+<body>
+{% set modo = 'oscuro' if fondo == 'oscuro' else 'claro' %}
+<div class="reel {{ modo }}">
+  <div class="progreso" id="progreso"></div>
+  <div class="flash" id="flash"></div>
+  <div class="toque" id="toque" hidden></div>
+  <div class="arriba">
+    <span class="etiqueta">{{ etiqueta }}</span>
+    <span id="simbolo">{{ logo("simbolo", modo, "simbolo") }}</span>
+  </div>
+  <div class="gancho" id="gancho">{{ titulo | acento(acento) }}</div>
+  <div class="rotulo" id="rotulo"></div>
+  <div class="tel">{% block telefono %}{% endblock %}</div>
+  {% include "_reel_web_final.html" %}
+  <div class="sub" id="sub"></div>
+  <div class="cierre" id="cierre">
+    <h2>{{ cierre_titulo or "Tu negocio, con esto andando." }}</h2>
+    <p>{{ cierre_bajada or "Escribime por DM o entrá a galno.com.ar" }}</p>
+    <span id="firma">{{ logo("assist", "oscuro", "assist") }}</span>
+  </div>
+</div>
+{% include "_reel_trazo.html" %}
+{% include "_reel_movimiento.html" %}
+{% block movimiento %}{% endblock %}
+</body>
+</html>

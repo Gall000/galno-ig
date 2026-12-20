@@ -1,0 +1,191 @@
+plantilla: reel-demo
+duracion_s: 1
+datos:
+  etiqueta: Demo
+  titulo: ¿Pedir online es complicado?
+  acento: complicado
+  fondo: claro
+  negocio: Pizzería del Barrio
+  items:
+  - nombre: Muzzarella
+    precio: $ 9.500
+    dibujo: pizza
+  - nombre: Napolitana
+    precio: $ 11.000
+    dibujo: pizza
+  ejemplo: true
+  palabras:
+  - desde_ms: 0
+    hasta_ms: 720
+    texto: Tener
+  - desde_ms: 720
+    hasta_ms: 1080
+    texto: pedidos
+  - desde_ms: 1080
+    hasta_ms: 1380
+    texto: online
+  - desde_ms: 1380
+    hasta_ms: 1600
+    texto: es
+  - desde_ms: 1600
+    hasta_ms: 1780
+    texto: caro
+  - desde_ms: 1780
+    hasta_ms: 1960
+    texto: y
+  - desde_ms: 1960
+    hasta_ms: 2440
+    texto: complicado.
+  - desde_ms: 2960
+    hasta_ms: 3020
+    texto: Es
+  - desde_ms: 3020
+    hasta_ms: 3820
+    texto: mentira.
+  - desde_ms: 4140
+    hasta_ms: 4380
+    texto: 'No'
+  - desde_ms: 4380
+    hasta_ms: 4700
+    texto: necesitás
+  - desde_ms: 4700
+    hasta_ms: 4900
+    texto: una
+  - desde_ms: 4900
+    hasta_ms: 5440
+    texto: aplicación
+  - desde_ms: 5440
+    hasta_ms: 5620
+    texto: ni
+  - desde_ms: 5620
+    hasta_ms: 5880
+    texto: aprender
+  - desde_ms: 5880
+    hasta_ms: 6040
+    texto: un
+  - desde_ms: 6040
+    hasta_ms: 6340
+    texto: sistema
+  - desde_ms: 6340
+    hasta_ms: 6740
+    texto: nuevo.
+  - desde_ms: 7080
+    hasta_ms: 7200
+    texto: Con
+  - desde_ms: 7200
+    hasta_ms: 7380
+    texto: un
+  - desde_ms: 7380
+    hasta_ms: 7680
+    texto: link
+  - desde_ms: 7680
+    hasta_ms: 7960
+    texto: y
+  - desde_ms: 7960
+    hasta_ms: 8039
+    texto: tu
+  - desde_ms: 8039
+    hasta_ms: 8300
+    texto: mismo
+  - desde_ms: 8300
+    hasta_ms: 8720
+    texto: WhatsApp
+  - desde_ms: 8720
+    hasta_ms: 9440
+    texto: alcanza.
+  - desde_ms: 9660
+    hasta_ms: 9800
+    texto: El
+  - desde_ms: 9800
+    hasta_ms: 10220
+    texto: cliente
+  - desde_ms: 10220
+    hasta_ms: 10560
+    texto: elige,
+  - desde_ms: 10700
+    hasta_ms: 10820
+    texto: te
+  - desde_ms: 10820
+    hasta_ms: 11060
+    texto: manda
+  - desde_ms: 11060
+    hasta_ms: 11180
+    texto: el
+  - desde_ms: 11180
+    hasta_ms: 11520
+    texto: pedido
+  - desde_ms: 11520
+    hasta_ms: 11700
+    texto: y
+  - desde_ms: 11700
+    hasta_ms: 11860
+    texto: vos
+  - desde_ms: 11860
+    hasta_ms: 12120
+    texto: lo
+  - desde_ms: 12120
+    hasta_ms: 12740
+    texto: preparás.
+  - desde_ms: 13100
+    hasta_ms: 13260
+    texto: Lo
+  - desde_ms: 13260
+    hasta_ms: 13580
+    texto: armamos
+  - desde_ms: 13580
+    hasta_ms: 13800
+    texto: con
+  - desde_ms: 13800
+    hasta_ms: 13920
+    texto: tu
+  - desde_ms: 13920
+    hasta_ms: 14280
+    texto: carta,
+  - desde_ms: 14480
+    hasta_ms: 14640
+    texto: tus
+  - desde_ms: 14640
+    hasta_ms: 15000
+    texto: precios
+  - desde_ms: 15000
+    hasta_ms: 15220
+    texto: y
+  - desde_ms: 15220
+    hasta_ms: 15400
+    texto: tus
+  - desde_ms: 15400
+    hasta_ms: 15760
+    texto: horarios.
+  - desde_ms: 16040
+    hasta_ms: 16160
+    texto: Si
+  - desde_ms: 16160
+    hasta_ms: 16340
+    texto: querés
+  - desde_ms: 16340
+    hasta_ms: 16620
+    texto: verlo
+  - desde_ms: 16620
+    hasta_ms: 17240
+    texto: andando,
+  - desde_ms: 17560
+    hasta_ms: 17780
+    texto: escribime
+  - desde_ms: 17780
+    hasta_ms: 18000
+    texto: por
+  - desde_ms: 18000
+    hasta_ms: 18260
+    texto: DM
+  - desde_ms: 18260
+    hasta_ms: 18500
+    texto: o
+  - desde_ms: 18500
+    hasta_ms: 18820
+    texto: entrá
+  - desde_ms: 18820
+    hasta_ms: 18940
+    texto: a
+  - desde_ms: 18940
+    hasta_ms: 20540
+    texto: galno.com.ar.

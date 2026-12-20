@@ -1,0 +1,14 @@
+fecha_hora: '2027-01-15T12:30:00-03:00'
+tipo: imagen
+archivos:
+- 01.jpg
+texto: Si te consultan por una falla, pedí esos datos en el primer mensaje y aclarales cuál es el próximo paso para revisar el vehículo.
+hashtags:
+- taller
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null
