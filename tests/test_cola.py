@@ -67,11 +67,8 @@ def test_validar_ok(tmp_path):
     assert validar(_post(tmp_path)) == []
 
 
-def test_validar_ejemplo_sin_aviso(tmp_path):
-    p = _post(tmp_path, ejemplo=True, texto="Así pide un cliente")
-    assert validar(p)
-    p2 = _post(tmp_path, id="otro", ejemplo=True, texto="Negocio de ejemplo. Así pide un cliente")
-    assert validar(p2) == []
+def test_validar_ejemplo_no_exige_aviso(tmp_path):
+    assert validar(_post(tmp_path, ejemplo=True, texto="Así pide un cliente")) == []
 
 
 def test_validar_archivo_faltante(tmp_path):

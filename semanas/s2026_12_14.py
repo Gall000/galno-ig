@@ -101,7 +101,7 @@ REELS = {
             '[16-23 s] Y toca «Pedir por WhatsApp». A vos te llega el pedido completo, escrito, listo para preparar.\n'
             '[23-26 s] Si tu local toma pedidos, escribime por DM o entrá a galno punto com punto ar.\n'
         ),
-        texto='Negocio de ejemplo: así pide un cliente en una pizzería sin mandar un audio.\n\nVe la carta con precios, arma el pedido y te llega por WhatsApp completo y por escrito. Vos lo preparás, sin anotar nada.\n\nSirve para pizzerías, rotiserías, heladerías y cualquier local que tome pedidos. Escribime por DM.' + MAS_WEB,
+        texto='Así pide un cliente en una pizzería sin mandar un audio.\n\nVe la carta con precios, arma el pedido y te llega por WhatsApp completo y por escrito. Vos lo preparás, sin anotar nada.\n\nSirve para pizzerías, rotiserías, heladerías y cualquier local que tome pedidos. Escribime por DM.' + MAS_WEB,
     ),
 }
 

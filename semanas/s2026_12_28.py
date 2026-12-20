@@ -7,7 +7,7 @@ CARRUSELES = {
     "2026-12-28-lun-mensaje-vacaciones": dict(
         fecha_hora=fh("2026-12-28", 8, 30),
         hashtags=['whatsappbusiness', 'negocioslocales'],
-        texto=('Mensaje de ausencia para un negocio de ejemplo. Adaptá la fecha, programá cuándo se activa y '
+        texto=('Mensaje de ausencia para cuando tu negocio cierra por vacaciones. Adaptá la fecha, programá cuándo se activa y '
          'probalo desde otro chat.'),
         slides=[{'etiqueta': 'Checklist',
           'titulo': 'Dejá listo tu mensaje de vacaciones',

@@ -7,7 +7,7 @@ CARRUSELES = {
     "2026-12-22-mar-pedidos-para-retirar": dict(
         fecha_hora=fh("2026-12-22", 12, 30),
         hashtags=['pedidos', 'negocioslocales'],
-        texto=('Negocio de ejemplo: una pizzería que toma pedidos para retirar. Mandá el resumen en un mensaje y '
+        texto=('Así toma una pizzería los pedidos para retirar. Mandá el resumen en un mensaje y '
          'pedí que te confirmen si está todo bien.'),
         slides=[{'etiqueta': 'Antes y después',
           'titulo': 'Dejá listo el pedido para retirar',

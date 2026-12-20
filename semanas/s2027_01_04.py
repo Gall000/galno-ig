@@ -111,7 +111,7 @@ REELS = {
             '[17-23 s] Toca el de las once, y listo, queda confirmado. A vos te llega el aviso.\n'
             '[23-26 s] Si trabajás con turnos, escribime por DM o entrá a galno punto com punto ar.\n'
         ),
-        texto='Negocio de ejemplo: una barbería antes y después de tener turnos online.\n\nAntes: diez mensajes para encontrar un horario, mientras estás cortando. Después: el cliente ve lo libre y reserva solo.\n\nEscribime por DM si querés verlo con tus horarios.' + MAS_WEB,
+        texto='Una barbería antes y después de tener turnos online.\n\nAntes: diez mensajes para encontrar un horario, mientras estás cortando. Después: el cliente ve lo libre y reserva solo.\n\nEscribime por DM si querés verlo con tus horarios.' + MAS_WEB,
     ),
 }
 

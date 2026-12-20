@@ -11,7 +11,6 @@
     <span class="etiqueta">{{ etiqueta }}</span>
     <span id="simbolo">{{ logo("simbolo", modo, "simbolo") }}</span>
   </div>
-  {% if ejemplo %}<div class="aviso-ejemplo">Negocio de ejemplo</div>{% endif %}
   <div class="gancho" id="gancho">{{ titulo | acento(acento) }}</div>
   <div class="rotulo" id="rotulo"></div>
   <div class="tel">{% block telefono %}{% endblock %}</div>

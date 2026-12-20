@@ -4,7 +4,6 @@ html, body { width: 1080px; height: 1920px; }
 .reel.oscuro { background: var(--tinta); color: var(--blanco); }
 .reel .arriba { position: absolute; left: 76px; right: 76px; top: 76px; }
 .reel .logo.simbolo { width: 76px; height: 76px; }
-.reel .aviso-ejemplo { position: absolute; left: 76px; top: 168px; margin: 0; }
 .gancho { position: absolute; left: 76px; right: 76px; top: 232px; font-size: 88px; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
 .tel { position: absolute; left: 155px; width: 770px; top: 590px; height: 865px; background: var(--blanco); color: var(--tinta);
   border: 3px solid var(--tinta); border-radius: 14px; padding: 40px; overflow: hidden; }

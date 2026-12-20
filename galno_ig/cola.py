@@ -11,7 +11,6 @@ import yaml
 Tipo = Literal["imagen", "carrusel", "reel"]
 Estado = Literal["borrador", "aprobado", "publicando", "publicado", "error", "vencido"]
 
-AVISO_EJEMPLO = "Negocio de ejemplo"
 HASHTAGS_MIN, HASHTAGS_MAX = 1, 3
 CARRUSEL_MIN, CARRUSEL_MAX = 2, 20
 MAX_IMAGEN = 8 * 1024 * 1024
@@ -99,8 +98,6 @@ def validar(post: Post) -> list[str]:
         problemas.append(f"hashtags: tiene {len(post.hashtags)}, van entre {HASHTAGS_MIN} y {HASHTAGS_MAX}")
     if not post.texto.strip():
         problemas.append("texto vacío")
-    if post.ejemplo and AVISO_EJEMPLO.lower() not in post.texto.lower():
-        problemas.append(f"muestra un negocio inventado y el texto no dice «{AVISO_EJEMPLO}»")
     if post.tipo not in ("imagen", "carrusel", "reel"):
         problemas.append(f"tipo desconocido: {post.tipo}")
 
