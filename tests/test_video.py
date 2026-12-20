@@ -3,6 +3,34 @@ import wave
 import imageio_ffmpeg
 
 from galno_ig.video import render_reel
+from galno_ig.render import html_de, pagina
+
+
+def test_reel_corto_con_subtitulos_sin_marcas_por_palabra(tmp_path):
+    datos = {
+        "titulo": "¿Quién contesta a las once?",
+        "duracion_ms": 4000,
+        "subtitulos": [{"desde_ms": 0, "hasta_ms": 1800,
+                        "texto": "Dejá un mensaje automático cuando estés de vacaciones."}],
+    }
+    archivo = tmp_path / "reel.html"
+    archivo.write_text(html_de("reel-lista", datos), encoding="utf-8")
+    with pagina(1080, 1920) as page:
+        page.goto(archivo.as_uri())
+        page.evaluate("document.fonts.ready.then(() => true)")
+        for ms, texto in [(600, "Dejá un mensaje automático"), (1200, "cuando estés de vacaciones.")]:
+            page.evaluate("t => __setTime(t)", ms)
+            assert page.locator("#web-final").is_hidden()
+            caja = page.locator(".caption:visible")
+            assert caja.text_content() == texto
+            assert caja.evaluate("""el => {
+                const r = el.getBoundingClientRect();
+                return r.bottom <= 1670 && r.right <= 910 &&
+                    r.height <= 28 + Math.ceil(2 * parseFloat(getComputedStyle(el).lineHeight));
+            }""")
+        page.evaluate("__setTime(3900)")
+        assert page.locator("#firma .wordmark circle").is_visible()
+        assert page.locator("#firma circle").evaluate("el => el.style.opacity") == "1"
 
 DATOS = {
     "titulo": "¿Seguís tomando pedidos por audio?",

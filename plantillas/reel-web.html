@@ -23,6 +23,8 @@ const contactar = marca(['botón de whatsapp'], abrir, fin) ?? fin * .77;
 window.__setTime = t => {
   cuadro(t, 360, [buscar, abrir, contactar]);
   $('#consulta-web').textContent = negocio.slice(0, Math.floor(negocio.length * clamp((t - 550) / Math.max(500, buscar - 550))));
+  entrada($('#resultado'), t, buscar + 240);
+  entrada($('#ficha-web'), t, abrir + 160);
   $('#resultado').hidden = t < buscar + 240;
   $('#busqueda').hidden = t >= abrir + 160;
   $('#ficha-web').hidden = t < abrir + 160;

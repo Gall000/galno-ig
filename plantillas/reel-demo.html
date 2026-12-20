@@ -64,7 +64,11 @@ productos.forEach((p, i) => {
 window.__setTime = t => {
   cuadro(t, 360, [link, carta, ...toques.map(x => x.ms), resumen, abrirChat, enviar, aviso]);
   const fases = ['link', 'carta', 'resumen', 'chat', 'aviso'];
-  const fase = [0, carta, resumen, abrirChat, aviso].findLastIndex(ms => ms <= t);
+  const inicios = [0, carta, resumen, abrirChat, aviso];
+  const fase = inicios.findLastIndex(ms => ms <= t);
+  const avance = ease((t - inicios[fase]) / 290);
+  $('#demo-' + fases[fase]).style.translate = (1 - avance) * 120 + 'px';
+  $('#demo-' + fases[fase]).style.opacity = avance;
   fases.forEach((id, i) => { $('#demo-' + id).hidden = i !== fase; });
   $('#rotulo').textContent = ['1. Entrá al link', '2. Elegí con +', '3. Revisá tu pedido', '4. Pedí por WhatsApp', '5. Recibís el pedido'][fase];
   const cantidades = productos.map((_, i) => toques.filter(x => x.i === i && x.ms <= t).length);

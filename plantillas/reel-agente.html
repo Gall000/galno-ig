@@ -31,6 +31,7 @@ window.__setTime = t => {
   });
   $('#chat-agente').hidden = t >= aviso;
   $('#teclea').hidden = !teclea;
+  entrada($('#aviso-agente'), t, aviso, 70);
   $('#aviso-agente').hidden = t < aviso;
   $('#rotulo').textContent = t >= aviso ? '3. Recibís la consulta' : tiempos.some((ms, i) => mensajes[i].de === 'agente' && t >= ms - 700) ? '2. El agente responde' : '1. El cliente pregunta';
   tocar(t, []);

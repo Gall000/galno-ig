@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<link rel="stylesheet" href="tema.css">
-<link rel="stylesheet" href="reel.css">
+{% extends "_reel_base.html" %}
+{% block estilos %}
 <style>
   /* Antes / después. Datos: titulo, acento, negocio, antes [{texto, yo}], despues_titulo,
      turnos [{hora, estado: libre|tomado}], elegido, confirmacion, subtitulos, ejemplo, fondo, cierre_titulo, cierre_bajada. */
@@ -21,20 +17,8 @@
   .turno.yo .est { color: var(--blanco); text-decoration: none; }
   .fase .boton { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; }
 </style>
-</head>
-<body>
-{% set modo = 'oscuro' if fondo == 'oscuro' else 'claro' %}
-<div class="reel {{ modo }}">
-  <div class="progreso" id="progreso"></div>
-  <div class="flash" id="flash"></div>
-  <div class="toque" id="toque" hidden></div>
-  <div class="arriba">
-    <span class="etiqueta">{{ etiqueta }}</span>
-    <span id="simbolo">{{ logo("simbolo", modo, "simbolo") }}</span>
-  </div>
-  <div class="gancho" id="gancho">{{ titulo | acento(acento) }}</div>
-  <div class="rotulo" id="rotulo">Antes</div>
-  <div class="tel">
+{% endblock %}
+{% block telefono %}
     <div class="bar"><b>{{ negocio }}</b><span id="barra">WhatsApp</span></div>
     <div class="fase" id="antes">
       {% for m in antes %}<div class="msg {{ 'yo' if m.yo else '' }}">{{ m.texto }}</div>{% endfor %}
@@ -48,17 +32,8 @@
       {% for t in turnos %}<div class="turno {{ 'tomado' if t.estado == 'tomado' else '' }}" data-i="{{ loop.index0 }}"><span>{{ t.hora }}</span><span class="est">{{ 'Ocupado' if t.estado == 'tomado' else 'Libre' }}</span></div>{% endfor %}
       <div class="boton" id="ok">{{ confirmacion or "Turno confirmado" }}</div>
     </div>
-  </div>
-  {% include "_reel_web_final.html" %}
-  <div class="sub" id="sub"></div>
-  <div class="cierre" id="cierre">
-    <h2>{{ cierre_titulo or "Tu negocio, con esto andando." }}</h2>
-    <p>{{ cierre_bajada or "Escribime por DM." }}</p>
-    <span id="firma">{{ logo("assist", "oscuro", "assist") }}</span>
-  </div>
-</div>
-{% include "_reel_trazo.html" %}
-{% include "_reel_movimiento.html" %}
+{% endblock %}
+{% block movimiento %}
 <script>
   const elegido = {{ elegido | default(0) | int }};
   const msgs = [...document.querySelectorAll('.msg')];
@@ -122,5 +97,4 @@
   };
   window.__setTime(0);
 </script>
-</body>
-</html>
+{% endblock %}
