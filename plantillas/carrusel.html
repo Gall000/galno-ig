@@ -2,9 +2,54 @@
 {% from "_dibujos.html" import dibujo as dibujar, flecha_dibujada %}
 {# Campos: etiqueta, titulo, acento, cuerpo (texto) o items (lista), dibujo, lockup (cierre de presentación),
    n, total, fondo, ejemplo #}
-{% set tapa = not cuerpo and not items and not lockup %}
+{% set destacado = dato and dato_texto %}
+{% set grupos = comparacion or barras %}
+{% set tapa = not destacado and not grupos and not cuerpo and not items and not lockup %}
+{% set con_lacre = comparacion or (barras and resaltar is defined and resaltar in range(barras|length)) %}
+
+{% macro barra(valor, limite, unidad, resaltada) %}
+  {% set largo = 720 * valor / limite if limite else 0 %}
+  <svg class="barra{{ ' resaltada' if resaltada }}" viewBox="0 0 928 42">
+    {% if largo > 0 %}
+      <path d="M0 21 Q{{ largo / 2 }} 19 {{ largo }} 21"/>
+    {% endif %}
+    <text x="{{ largo + 16 }}" y="32">{{ valor|numero_ar }}{% if unidad %} {{ unidad }}{% endif %}</text>
+  </svg>
+{% endmacro %}
 {% block contenido %}
-  {% if tapa %}
+  {% if destacado %}
+    <div class="reporte">
+      <h1 class="titulo dato" style="font-size:{{ [240, 1400 // (dato|length)]|min }}px">{{ dato }}</h1>
+      <div class="cuerpo">{{ dato_texto }}</div>
+    </div>
+  {% elif grupos %}
+    {% set unidad = unidad|default('%') %}
+    {% if comparacion %}
+      {% set mayor = [grupos|map(attribute='a')|max, grupos|map(attribute='b')|max]|max %}
+    {% else %}
+      {% set mayor = grupos|map(attribute='valor')|max %}
+    {% endif %}
+    {% set limite = maximo|default(100 if unidad == '%' else mayor) %}
+    <div class="reporte">
+      <h1 class="titulo chico">{{ titulo | acento(none if con_lacre else acento) }}</h1>
+      {% if comparacion %}
+        <div class="leyenda"><span>{{ series[0] }}</span><span>{{ series[1] }}</span></div>
+      {% endif %}
+      <div class="grafico{{ ' doble' if comparacion }}">
+        {% for grupo in grupos %}
+          <div>
+            <div class="categoria">{{ grupo.etiqueta }}</div>
+            {% if comparacion %}
+              {{ barra(grupo.a, limite, unidad, false) }}
+              {{ barra(grupo.b, limite, unidad, true) }}
+            {% else %}
+              {{ barra(grupo.valor, limite, unidad, loop.index0 == resaltar) }}
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% elif tapa %}
     <div style="margin-top:auto"></div>
     {% if dibujo %}<div style="align-self:flex-end;margin-bottom:64px">{{ dibujar(dibujo, 220) }}</div>{% endif %}
     <h1 class="titulo">{{ titulo | acento(acento) }}</h1>
@@ -23,6 +68,7 @@
     {{ logo("assist", 'oscuro' if fondo == 'oscuro' else 'claro', "assist") }}<span>{{ remate or "Escribime por DM" }}</span>
   {% else %}
     <span>{% if n and total %}{{ n }} / {{ total }}{% endif %}</span>
-    {% if n and total and n < total and not tapa %}<span class="flecha {{ '' if acento else 'lacre' }}">→</span>{% endif %}
+    {% if fuente and (destacado or grupos) %}<span class="fuente">{{ fuente }}</span>{% endif %}
+    {% if n and total and n < total and not tapa %}<span class="flecha {{ '' if acento or con_lacre else 'lacre' }}">→</span>{% endif %}
   {% endif %}
 {% endblock %}

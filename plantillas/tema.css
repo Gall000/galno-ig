@@ -52,3 +52,18 @@ body { font-family: var(--fuente); background: var(--blanco); color: var(--tinta
 .oscuro .flecha { color: var(--blanco); }
 .flecha.lacre, .oscuro .flecha.lacre { color: var(--lacre); }
 .logo.assist { height: 110px; width: auto; }
+
+/* Reportes */
+.reporte { margin: auto 0; }
+.dato { white-space: nowrap; }
+.fuente { font-size: 24px; max-width: 740px; }
+.grafico { display: grid; gap: 36px; margin-top: 48px; }
+.grafico.doble { gap: 10px; margin-top: 20px; }
+.reporte:has(.doble > :nth-child(6)) .titulo { font-size: 60px; }
+.categoria { font-size: 32px; line-height: 40px; font-weight: 500; }
+.barra { display: block; width: 100%; fill: currentColor; font-size: 30px; font-weight: 700; }
+.barra path { stroke: currentColor; stroke-width: 20; fill: none; }
+.barra.resaltada path { stroke: var(--lacre); }
+.leyenda { display: flex; gap: 48px; margin-top: 20px; font-size: 28px; }
+.leyenda span::before { content: ""; display: inline-block; width: 40px; height: 16px; margin-right: 12px; background: currentColor; }
+.leyenda span:last-child::before { background: var(--lacre); }

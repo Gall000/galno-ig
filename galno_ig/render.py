@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+from decimal import Decimal
 from pathlib import Path
 
 import re
@@ -42,6 +43,13 @@ def acento(texto, palabra=None) -> Markup:
     return Markup(seguro)
 
 
+def numero_ar(valor) -> str:
+    entero, _, decimales = format(Decimal(str(valor)), ",f").partition(".")
+    decimales = decimales.rstrip("0")
+    return entero.replace(",", ".") + ("," + decimales if decimales else "")
+
+
+_env.filters["numero_ar"] = numero_ar
 _env.globals["logo"] = logo
 _env.filters["acento"] = acento
 
