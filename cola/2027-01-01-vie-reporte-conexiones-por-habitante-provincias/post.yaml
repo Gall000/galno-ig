@@ -1,0 +1,22 @@
+fecha_hora: '2027-01-01T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+- 06.jpg
+texto: 'El INDEC cuenta conexiones a internet por provincia. Neuquén tiene 1,38 por habitante y Santa Cruz, 0,69. Dónde crece más el internet fijo.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- internet
+- datos
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

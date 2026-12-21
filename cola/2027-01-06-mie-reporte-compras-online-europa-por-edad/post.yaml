@@ -1,0 +1,22 @@
+fecha_hora: '2027-01-06T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+- 06.jpg
+texto: 'Eurostat, Unión Europea: el 78 % de quienes usan internet compró online en 2025. Cómo cambió por edad y qué problemas tuvieron los compradores.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- ecommerce
+- datos
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

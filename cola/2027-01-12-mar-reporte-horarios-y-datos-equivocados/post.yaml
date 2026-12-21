@@ -1,0 +1,21 @@
+fecha_hora: '2027-01-12T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'BrightLocal, con 1.138 consumidores de EE.UU. (2023): el 26 % fue al menos una vez por mes a un negocio cerrado por un horario equivocado.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- googlemaps
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

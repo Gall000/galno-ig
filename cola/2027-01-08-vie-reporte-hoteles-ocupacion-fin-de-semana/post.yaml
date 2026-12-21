@@ -1,0 +1,21 @@
+fecha_hora: '2027-01-08T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'Según el INDEC, en noviembre de 2025 los hoteles ocuparon 49,5 % de sus habitaciones y 55,1 % los fines de semana. Cambia mucho según la categoría.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- turismo
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

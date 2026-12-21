@@ -1,0 +1,21 @@
+fecha_hora: '2027-01-13T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'Eurostat: 398,1 millones de noches reservadas por plataformas en el verano de 2025 en la UE, 8,7 % más que en 2024. Son datos de Europa, no de Argentina.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- turismo
+- datos
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

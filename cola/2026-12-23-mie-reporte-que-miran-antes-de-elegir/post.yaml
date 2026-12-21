@@ -1,0 +1,21 @@
+fecha_hora: '2026-12-23T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'En EE.UU., 1.227 consumidores contaron qué miran antes de elegir un negocio local. La dirección va primero; las fotos, bastante atrás. BrightLocal, 2026.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- negocioslocales
+- googlemaps
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

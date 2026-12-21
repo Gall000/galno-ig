@@ -1,0 +1,21 @@
+fecha_hora: '2027-01-02T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'En la UE, el 62,35 % compró por internet en los últimos 3 meses y el 15,25 % nunca lo hizo. Entre los 65 y los 74 años, el 35,06 %. Eurostat, 2025.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- ecommerce
+- datos
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

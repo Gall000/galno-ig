@@ -1,0 +1,21 @@
+fecha_hora: '2027-01-09T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'Eurostat, 2023: 58,19 % de las empresas de 10 a 49 personas usa redes sociales; 72,97 % de las de 50 a 249; 86,17 % de las de 250 o más.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- redessociales
+- pymes
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null

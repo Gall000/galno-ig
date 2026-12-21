@@ -1,0 +1,21 @@
+fecha_hora: '2026-12-24T18:00:00-03:00'
+tipo: carrusel
+archivos:
+- 01.jpg
+- 02.jpg
+- 03.jpg
+- 04.jpg
+- 05.jpg
+texto: 'CAME contó 1.510.000 turistas en el finde largo de diciembre. Mar del Plata cerró cerca del 80 % y Puerto Madryn promedió 41 %. Datos de CAME, 2026.
+
+
+  Reporte completo, con fuentes y gráficos: galno.com.ar/reportes'
+hashtags:
+- turismo
+- negocioslocales
+estado: borrador
+ejemplo: false
+reserva: false
+necesita_audio: false
+media_id: null
+error: null
